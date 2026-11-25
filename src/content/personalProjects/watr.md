@@ -25,9 +25,6 @@ Camera images are processed on the phone without recording or uploading them. Vi
 
 ### Privacy
 
-The policies below explain optional background location, camera processing, local storage, subscriptions, service providers, and how to delete data or contact the developer.
-
-- [Watr Privacy Policy — English](/watr/privacy-policy)
-- [Política de privacidad de Watr — Español](/watr/privacy-policy/es)
+The [Watr privacy policy](/watr/privacy-policy) explains optional background location, camera processing, local storage, subscriptions, service providers, and how to delete your data or contact me.
 
 Watr is currently being tested on Android. Its iOS version is planned separately.

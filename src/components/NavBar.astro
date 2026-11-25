@@ -2,11 +2,21 @@
 import { GithubIcon } from './icons/GithubIcon'
 import { LinkedinIcon } from './icons/LinkedinIcon'
 import { ThemeToggle } from './react/ThemeToggle.tsx'
-import { Button } from './ui/button'
+import { Button, buttonVariants } from './ui/button'
+import { localePath, messages, otherLocale, type Locale } from '@/lib/i18n'
+
+interface Props {
+  locale: Locale;
+  alternatePath?: string;
+}
+
+const { locale, alternatePath } = Astro.props;
+const targetLocale = otherLocale(locale);
+const text = messages[locale];
 ---
 
-<nav class="backdrop-saturate-100 backdrop-blur-md flex items-center justify-between w-full max-w-full mx-auto px-4 md:px-16 lg:px-32 xl:px-64 bg-background-color text-base h-14 box-border fixed top-0 left-0 z-50">
-  <a href="/"><Button variant="outline">Tomás Hurrell</Button></a>
+<nav class="backdrop-saturate-100 backdrop-blur-md flex items-center justify-between w-full max-w-full mx-auto px-2 sm:px-4 md:px-16 lg:px-32 xl:px-64 bg-background-color text-base h-14 box-border fixed top-0 left-0 z-50">
+  <a href={localePath(locale)} class={buttonVariants({ variant: 'outline' })}>Tomás Hurrell</a>
   <div class="flex items-center">
     <a
       target="_blank"
@@ -16,7 +26,7 @@ import { Button } from './ui/button'
       <Button
         aria-label="LinkedIn"
         variant="outline"
-        className='flex items-center justify-center w-10 h-10 p-2 mr-2'
+        className='flex items-center justify-center w-10 h-10 p-2 mr-1 sm:mr-2'
       >
         <LinkedinIcon className='h-[1.2rem] w-[1.2rem]' />
       </Button>
@@ -29,11 +39,23 @@ import { Button } from './ui/button'
       <Button
         aria-label="Github"
         variant="outline"
-        className='flex items-center justify-center w-10 h-10 p-2 mr-2'
+        className='flex items-center justify-center w-10 h-10 p-2 mr-1 sm:mr-2'
       >
         <GithubIcon className='h-[1.2rem] w-[1.2rem]'/>
       </Button>
     </a>
-    <ThemeToggle client:load />
+    <ThemeToggle labels={text.theme} client:load />
+    {alternatePath && (
+      <a
+        href={alternatePath}
+        hreflang={targetLocale}
+        rel="alternate"
+        aria-label={text.switchLanguage}
+        title={text.switchLanguage}
+        class={buttonVariants({ variant: 'outline', size: 'icon', className: 'ml-1 sm:ml-2' })}
+      >
+        {targetLocale.toUpperCase()}
+      </a>
+    )}
   </div>
 </nav>

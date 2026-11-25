@@ -1,38 +1,28 @@
 ---
 import Layout from "./Layout.astro";
+import { localePath, messages, type Locale } from "@/lib/i18n";
 
 interface Props {
   frontmatter: {
     title: string;
     projectName: string;
-    projectHref: string;
-    lang?: string;
+    projectSlug: string;
+    lang: Locale;
     description?: string;
-    translations?: { label: string; href: string; lang: string }[];
   };
 }
 
-const { title, projectName, projectHref, lang = "en", description, translations = [] } = Astro.props.frontmatter;
+const { title, projectName, projectSlug, lang, description } = Astro.props.frontmatter;
+const policyPath = `/${projectSlug}/privacy-policy`;
+const alternatePath = lang === "en" ? `${policyPath}/es` : policyPath;
+const projectPath = localePath(lang, `/project/${projectSlug}`);
 ---
 
-<Layout title={`${title} - Tomás Hurrell`} lang={lang} description={description}>
+<Layout title={`${title} - Tomás Hurrell`} lang={lang} description={description} alternatePath={alternatePath}>
   <main class="my-32 px-4 md:px-16 lg:px-32 xl:px-64">
-    <div class="flex flex-wrap items-center justify-between gap-6">
-      <a href={projectHref} class="text-sm underline underline-offset-4">
-        {lang === "es" ? "Volver a" : "Back to"} {projectName}
-      </a>
-      {translations.length > 0 && (
-        <nav aria-label={lang === "es" ? "Idioma de la política" : "Policy language"} class="flex gap-4 text-sm">
-          {translations.map((translation) => (
-            <a href={translation.href} lang={translation.lang} hreflang={translation.lang}
-              aria-current={translation.lang === lang ? "page" : undefined}
-              class="underline underline-offset-4 aria-[current=page]:font-semibold">
-              {translation.label}
-            </a>
-          ))}
-        </nav>
-      )}
-    </div>
+    <a href={projectPath} class="text-sm underline underline-offset-4">
+      {messages[lang].backTo} {projectName}
+    </a>
     <article class="mt-10 prose lg:prose-md dark:prose-invert">
       <slot />
     </article>

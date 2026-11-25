@@ -2,16 +2,9 @@
 layout: ../../layouts/PrivacyPolicyLayout.astro
 title: Watr — Privacy Policy
 projectName: Watr
-projectHref: /project/watr
+projectSlug: watr
 lang: en
 description: How Watr handles location, camera images, subscriptions, local history, and requests to delete data.
-translations:
-  - label: English
-    href: /watr/privacy-policy
-    lang: en
-  - label: Español
-    href: /watr/privacy-policy/es
-    lang: es
 ---
 
 # Watr — Privacy Policy

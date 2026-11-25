@@ -1,0 +1,12 @@
+---
+import ProjectDetail from "@/components/pages/ProjectDetail.astro";
+import { getProjectPaths } from "@/lib/portfolio";
+
+export function getStaticPaths() {
+  return getProjectPaths("es");
+}
+
+const { project } = Astro.props;
+---
+
+<ProjectDetail project={project} locale="es" />

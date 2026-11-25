@@ -1,5 +1,6 @@
 import * as React from "react";
 import { Moon, Sun } from "lucide-react";
+import type { messages } from "@/lib/i18n";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -9,7 +10,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-export function ThemeToggle() {
+export function ThemeToggle({ labels }: { labels: typeof messages.en.theme }) {
   const [theme, setThemeState] = React.useState<
     "theme-light" | "dark" | "system"
   >("dark");
@@ -39,18 +40,18 @@ export function ThemeToggle() {
           ) : (
             <Moon className="absolute h-[1.2rem] w-[1.2rem]" />
           )}
-          <span className="sr-only">Toggle theme</span>
+          <span className="sr-only">{labels.toggle}</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem onClick={() => setThemeState("theme-light")}>
-          Light
+          {labels.light}
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => setThemeState("dark")}>
-          Dark
+          {labels.dark}
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => setThemeState("system")}>
-          System
+          {labels.system}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

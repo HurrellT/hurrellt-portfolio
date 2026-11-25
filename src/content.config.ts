@@ -1,5 +1,6 @@
-import { defineCollection, z } from "astro:content";
+import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
+import { z } from "astro/zod";
 
 const projects = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
@@ -24,6 +25,15 @@ const personalProjects = defineCollection({
     sourcecode: z.string().url(),
     linkAvailable: z.boolean(),
     sourcecodeAvailable: z.boolean(),
+    gallery: z.object({
+      width: z.number().int().positive(),
+      height: z.number().int().positive(),
+      images: z.array(z.object({
+        src: z.string(),
+        alt: z.string(),
+        caption: z.string(),
+      })).nonempty(),
+    }).optional(),
   }),
 });
 

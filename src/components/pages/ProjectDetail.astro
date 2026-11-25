@@ -1,0 +1,76 @@
+---
+import { Button } from "@/components/ui/button";
+import { ScreenshotGallery } from "@/components/react/ScreenshotGallery";
+import Layout from "@/layouts/Layout.astro";
+import { localePath, messages, otherLocale, type Locale } from "@/lib/i18n";
+import { entrySlug } from "@/lib/portfolio";
+import { render, type CollectionEntry } from "astro:content";
+import { Globe } from "lucide-react";
+import { GithubIcon } from "@/components/icons/GithubIcon";
+
+interface Props {
+  project: CollectionEntry<"projects" | "personalProjects">;
+  locale: Locale;
+}
+
+const { project, locale } = Astro.props;
+const slug = entrySlug(project.id);
+const { data } = project;
+const { title, img, linkAvailable, link, sourcecodeAvailable, sourcecode } = data;
+const imageTransitionName = `${slug}-image`;
+const text = messages[locale];
+const gallery = project.collection === "personalProjects" ? project.data.gallery : undefined;
+
+const { Content } = await render(project);
+---
+
+<Layout title={`${title} - Tomás Hurrell`} lang={locale} alternatePath={localePath(otherLocale(locale), `/project/${slug}`)}>
+  <div class="my-32 px-4 md:px-16 lg:px-32 xl:px-64">
+    <aside>
+      {gallery ? (
+        <ScreenshotGallery
+          gallery={gallery}
+          cover={img}
+          labels={text.gallery}
+          imageTransitionName={imageTransitionName}
+          client:load
+        />
+      ) : (
+        <img
+          src={`/images/${img}`}
+          alt={title}
+          class="h-auto object-cover rounded-lg"
+          transition:name={imageTransitionName}
+        />
+      )}
+    </aside>
+    <main class="mt-14 prose lg:prose-md dark:prose-invert">
+      <h1 transition:name={`${slug}-title`}>{title}</h1>
+      <div>
+        <Content />
+      </div>
+    </main>
+    <section>
+      <div>
+        {linkAvailable && <a
+        target="_blank"
+        href={link}
+        rel="noopener noreferrer"
+        >
+          <Button variant="outline">
+            <span class="pr-2">{text.website}</span><Globe />
+          </Button>
+        </a>}
+        {sourcecodeAvailable && <a
+        target="_blank"
+        href={sourcecode}
+        rel="noopener noreferrer"
+        >
+          <Button variant="outline">
+            <span class="pr-2">{text.source}</span><GithubIcon />
+          </Button>
+        </a>}
+      </div>
+    </section>
+  </div>
+</Layout>

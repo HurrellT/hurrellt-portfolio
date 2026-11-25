@@ -4,18 +4,28 @@ import '@/styles/globals.css';
 import { ClientRouter } from 'astro:transitions';
 
 import Footer from '@/components/Footer.astro';
+import { messages, type Locale } from '@/lib/i18n';
 import Cursor from '../components/Cursor.astro';
 import NavBar from '../components/NavBar.astro';
 
 
 interface Props {
 	title: string;
-	lang?: string;
+	lang?: Locale;
 	description?: string;
+	alternatePath?: string;
 }
 
-const { title, lang = 'en', description = 'Tomás Hurrell Portfolio' } = Astro.props;
+const { title, lang = 'en', description = messages[lang].siteTitle, alternatePath } = Astro.props;
 ---
+<!doctype html>
+<html lang={lang}>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content={description} />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
 <script is:inline>
   function setDarkMode(document) {
     const getThemePreference = () => {
@@ -51,25 +61,16 @@ const { title, lang = 'en', description = 'Tomás Hurrell Portfolio' } = Astro.p
     setDarkMode(ev.newDocument);
   });
 </script>
-
-<!doctype html>
-<html lang={lang}>
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="description" content={description} />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>{title}</title>
 		<ClientRouter />
 	</head>
 	<body>
 		<Cursor />
-		<NavBar />
+		<NavBar locale={lang} alternatePath={alternatePath} />
 		<div class="mt-14">
 			<slot />
 		</div>
+		<Footer locale={lang} />
 	</body>
-	<Footer />
 </html>
 <style is:global>
 	@layer base {

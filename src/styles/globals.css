@@ -95,4 +95,18 @@
   body {
     @apply bg-background text-foreground;
   }
+  html:has(dialog[data-screenshot-viewer][open]) {
+    overflow: hidden;
+  }
+  html:has(dialog[data-screenshot-viewer][open]) .cursor {
+    display: none;
+  }
+  dialog[data-screenshot-viewer],
+  dialog[data-screenshot-viewer] * {
+    cursor: auto !important;
+  }
+  dialog[data-screenshot-viewer] button,
+  dialog[data-screenshot-viewer] button * {
+    cursor: pointer !important;
+  }
 }

@@ -1,16 +1,23 @@
 ---
 import { GithubIcon } from "./icons/GithubIcon";
 import { Button } from "./ui/button";
+import { messages, type Locale } from "@/lib/i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const text = messages[Astro.props.locale];
 ---
 
 <footer class="px-4 md:px-16 lg:px-32 xl:px-64 py-4 flex place-content-between place-items-center">
-  <p class="text-center md:text-left">Designed and built by me © - 2024</p>
+  <p class="text-center md:text-left">{text.credit}</p>
   <a 
     href="https://github.com/HurrellT/hurrellt-portfolio-next" 
     target="_blank"
     rel="noopener noreferrer">
-    <Button variant="outline" title='Source Code'>
-      <span class="pr-2">Source Code</span>
+    <Button variant="outline" title={text.sourceCode}>
+      <span class="pr-2">{text.sourceCode}</span>
       <GithubIcon className='h-[1.2rem] w-[1.2rem]' />
     </Button>
   </a>

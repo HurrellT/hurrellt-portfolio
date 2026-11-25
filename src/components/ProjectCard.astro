@@ -1,12 +1,21 @@
 ---
 import { Card, CardDescription, CardHeader, CardTitle } from "./ui/card";
+import { localePath, type Locale } from "@/lib/i18n";
+import { entrySlug } from "@/lib/portfolio";
+import type { CollectionEntry } from "astro:content";
 
-const { project, imageClassName } = Astro.props;
-const { id: slug, data } = project;
-const { title, img, description } = data;
+interface Props {
+  project: CollectionEntry<"projects" | "personalProjects">;
+  locale: Locale;
+  imageClassName?: string;
+}
+
+const { project, locale, imageClassName = "" } = Astro.props;
+const slug = entrySlug(project.id);
+const { title, img, description } = project.data;
 ---
 
-<a href={`/project/${slug}`}>
+<a href={localePath(locale, `/project/${slug}`)}>
   <Card
     className="flex flex-col justify-center h-full transform transition-transform duration-300 hover:scale-105"
   >

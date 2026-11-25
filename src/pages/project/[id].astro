@@ -1,64 +1,12 @@
 ---
-import { Button } from "@/components/ui/button";
-import Layout from "@/layouts/Layout.astro";
-import { getCollection, render } from "astro:content";
-import { Globe } from "lucide-react";
-import { GithubIcon } from "@/components/icons/GithubIcon";
+import ProjectDetail from "@/components/pages/ProjectDetail.astro";
+import { getProjectPaths } from "@/lib/portfolio";
 
-export async function getStaticPaths() {
-  const projects = await getCollection("projects");
-  const personalProjects = await getCollection("personalProjects");
-  
-  return [...projects, ...personalProjects].map((project) => ({
-    params: { id: project.id },
-    props: { project },
-  }));
+export function getStaticPaths() {
+  return getProjectPaths("en");
 }
 
 const { project } = Astro.props;
-const { id: slug, data } = project;
-const { title, img, linkAvailable, link, sourcecodeAvailable, sourcecode } = data;
-
-const { Content } = await render(project);
 ---
 
-<Layout title={`${title} - Tomás Hurrell`}>
-  <div class="my-32 px-4 md:px-16 lg:px-32 xl:px-64">
-    <aside>
-      <img 
-        src={`/images/${img}`} 
-        alt={title} 
-        class="h-auto object-cover rounded-lg"
-        transition:name={`${slug}-image`}
-      />
-    </aside>
-    <main class="mt-14 prose lg:prose-md dark:prose-invert">
-      <h1 transition:name={`${slug}-title`}>{title}</h1>
-      <div>
-        <Content />
-      </div>
-    </main>
-    <section>
-      <div>
-        {linkAvailable && <a
-        target="_blank"
-        href={link}
-        rel="noopener noreferrer"
-        >
-          <Button variant="outline">
-            <span class="pr-2">Website</span><Globe />
-          </Button>
-        </a>}
-        {sourcecodeAvailable && <a
-        target="_blank"
-        href={sourcecode}
-        rel="noopener noreferrer"
-        >
-          <Button variant="outline">
-            <span class="pr-2">Source</span><GithubIcon />
-          </Button>
-        </a>}
-      </div>
-    </section>
-  </div>
-</Layout>
+<ProjectDetail project={project} locale="en" />
