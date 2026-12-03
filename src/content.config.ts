@@ -28,6 +28,7 @@ const personalProjects = defineCollection({
     gallery: z.object({
       width: z.number().int().positive(),
       height: z.number().int().positive(),
+      initialImage: z.string().optional(),
       images: z.array(z.object({
         src: z.string(),
         alt: z.string(),

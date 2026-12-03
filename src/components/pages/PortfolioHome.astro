@@ -17,7 +17,16 @@ const [projects, personalProjects, jobs] = await Promise.all([
   getLocalizedEntries("jobs", locale),
 ]);
 const [featuredProject, ...projectsRest] = projects;
-const [featuredPersonalProject, ...personalProjectsRest] = personalProjects;
+const personalProjectOrder = new Map([
+  ["request-recon", 1],
+  ["chanchito", 2],
+  ["watr", 3],
+]);
+const [featuredPersonalProject, ...personalProjectsRest] = personalProjects.toSorted(
+  (first, second) =>
+    (personalProjectOrder.get(entrySlug(first.id)) ?? Infinity) -
+    (personalProjectOrder.get(entrySlug(second.id)) ?? Infinity),
+);
 ---
 
 <Layout title={text.siteTitle} lang={locale} alternatePath={localePath(otherLocale(locale))}>
@@ -54,7 +63,7 @@ const [featuredPersonalProject, ...personalProjectsRest] = personalProjects;
         <h3 class="mb-8">{text.personalProjects}</h3>
       </article>
       <div class="grid gap-4">
-        <ProjectCard project={featuredPersonalProject} locale={locale} imageClassName="h-96" />
+        <ProjectCard project={featuredPersonalProject} locale={locale} />
         {personalProjectsRest.length > 0 && (
           <div
             class={

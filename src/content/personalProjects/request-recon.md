@@ -1,6 +1,6 @@
 ---
 title: Request Recon
-img: request-recon/4.png
+img: request-recon/cover.webp
 description: Chrome DevTools extension to inspect network traffic and test REST and GraphQL APIs with custom response overrides.
 link: https://github.com/HurrellT/request-recon
 sourcecode: https://github.com/HurrellT/request-recon
@@ -9,6 +9,7 @@ sourcecodeAvailable: true
 gallery:
   width: 1920
   height: 1048
+  initialImage: request-recon/4.png
   images:
     - src: request-recon/1.png
       alt: Request Recon displaying captured requests, response headers, and a JSON response body in Chrome DevTools

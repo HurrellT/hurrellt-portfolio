@@ -10,22 +10,23 @@ interface Screenshot {
 }
 
 interface Props {
-  gallery: { width: number; height: number; images: Screenshot[] };
-  cover: string;
+  gallery: { width: number; height: number; images: Screenshot[]; initialImage?: string };
   labels: typeof messages.en.gallery;
   imageTransitionName: string;
 }
 
 const overlayArrowClass = "pointer-events-auto border-white/20 bg-black/80 text-white hover:bg-black hover:text-white dark:border-white/20 dark:bg-black/80 dark:hover:bg-black";
+const captionRowClass = "col-start-1 row-start-1 flex flex-wrap content-start items-baseline justify-between gap-x-4 gap-y-1";
 
-export function ScreenshotGallery({ gallery, cover, labels, imageTransitionName }: Props) {
+export function ScreenshotGallery({ gallery, labels, imageTransitionName }: Props) {
   const headingId = useId();
   const hintId = useId();
   const viewerTitleId = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const { images, width, height } = gallery;
-  const [index, setIndex] = useState(() => Math.max(0, images.findIndex((image) => image.src === cover)));
+  const { images, width, height, initialImage } = gallery;
+  const isPortrait = height > width;
+  const [index, setIndex] = useState(() => Math.max(0, images.findIndex((image) => image.src === initialImage)));
   const total = images.length;
   const screenshot = images[index];
   const src = `/images/${screenshot.src}`;
@@ -80,10 +81,22 @@ export function ScreenshotGallery({ gallery, cover, labels, imageTransitionName 
     </div>
   );
 
+  const captionContent = (image: Screenshot, slide: number) => (
+    <>
+      <span>{image.caption}</span>
+      {total > 1 && <span className="shrink-0 tabular-nums">{position(slide)}</span>}
+    </>
+  );
+
   const caption = (className = "") => (
-    <figcaption className={`flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm text-muted-foreground ${className}`} aria-live="polite" aria-atomic="true">
-      <span>{screenshot.caption}</span>
-      {total > 1 && <span className="shrink-0 tabular-nums">{position(index)}</span>}
+    <figcaption className={`grid text-sm text-muted-foreground ${className}`} aria-live="polite" aria-atomic="true">
+      {/* Reserve space for the tallest caption at the current width. */}
+      {isPortrait && images.map((image, slide) => (
+        <div key={image.src} className={`invisible ${captionRowClass}`} aria-hidden="true">
+          {captionContent(image, slide)}
+        </div>
+      ))}
+      <div className={captionRowClass}>{captionContent(screenshot, index)}</div>
     </figcaption>
   );
 
@@ -91,8 +104,8 @@ export function ScreenshotGallery({ gallery, cover, labels, imageTransitionName 
     <section aria-labelledby={headingId} aria-roledescription={labels.carousel} onKeyDown={navigateWithKeys}>
       <h2 id={headingId} className="sr-only">{labels.title}</h2>
       <p id={hintId} className="sr-only">{labels.hint}</p>
-      <figure>
-        <div className="relative">
+      <figure className={isPortrait ? "mx-auto max-w-sm" : undefined}>
+        <div className={isPortrait ? "relative mx-auto w-fit max-w-full" : "relative"}>
           <button
             ref={triggerRef}
             type="button"
@@ -108,14 +121,16 @@ export function ScreenshotGallery({ gallery, cover, labels, imageTransitionName 
               width={width}
               height={height}
               style={{ viewTransitionName: imageTransitionName }}
-              className="block h-auto w-full rounded-lg"
+              className={isPortrait
+                ? "mx-auto block h-auto max-h-[65svh] w-auto max-w-full rounded-lg"
+                : "block h-auto w-full rounded-lg"}
             />
             <span className="absolute right-3 bottom-3 rounded-md border border-white/20 bg-black/80 p-2 text-white group-hover:bg-black">
               <Maximize2 className="size-4" aria-hidden="true" />
             </span>
           </button>
           {total > 1 && (
-            <div className="pointer-events-none absolute inset-x-2 top-1/2 flex -translate-y-1/2 justify-between sm:inset-x-3">
+            <div className={`pointer-events-none absolute inset-x-2 top-1/2 flex -translate-y-1/2 justify-between ${isPortrait ? "sm:-inset-x-12" : "sm:inset-x-3"}`}>
               {arrow(-1, overlayArrowClass)}
               {arrow(1, overlayArrowClass)}
             </div>
@@ -129,7 +144,7 @@ export function ScreenshotGallery({ gallery, cover, labels, imageTransitionName 
         ref={dialogRef}
         data-screenshot-viewer
         aria-labelledby={viewerTitleId}
-        className="fixed inset-0 m-auto max-h-[92dvh] w-11/12 max-w-[96rem] overflow-auto rounded-xl border bg-background text-foreground shadow-2xl backdrop:bg-black/80"
+        className={`fixed inset-0 m-auto max-h-[92dvh] w-11/12 overflow-auto rounded-xl border bg-background text-foreground shadow-2xl backdrop:bg-black/80 ${isPortrait ? "max-w-lg" : "max-w-[96rem]"}`}
         onClose={() => triggerRef.current?.focus({ preventScroll: true })}
         onClick={(event) => {
           if (event.target === event.currentTarget) event.currentTarget.close();

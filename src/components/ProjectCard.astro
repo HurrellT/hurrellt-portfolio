@@ -13,6 +13,7 @@ interface Props {
 const { project, locale, imageClassName = "" } = Astro.props;
 const slug = entrySlug(project.id);
 const { title, img, description } = project.data;
+const imageSize = project.collection === "personalProjects" ? "aspect-[18/11]" : `h-64 ${imageClassName}`;
 ---
 
 <a href={localePath(locale, `/project/${slug}`)}>
@@ -23,7 +24,7 @@ const { title, img, description } = project.data;
       <img
         src={`/images/${img}`}
         alt={title}
-        class={`w-full h-64 object-cover rounded-t-lg ${imageClassName}`}
+        class={`w-full object-cover rounded-t-lg ${imageSize}`}
         transition:name={`${slug}-image`}
       />
     </div>
