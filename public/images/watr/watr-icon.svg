@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+  <title>Watr — circle and water drop</title>
+  <desc>A soft lavender circle with a translucent white water drop, adapted from the Watr portfolio illustration.</desc>
+  <defs>
+    <radialGradient id="orb" cx="429.826087" cy="274.608696" r="693.913043" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EEF1FF"/>
+      <stop offset="1" stop-color="#AAB9E6"/>
+    </radialGradient>
+    <linearGradient id="drop" x1="384.173913" y1="210.695652" x2="575.913043" y2="813.304348" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".35"/>
+    </linearGradient>
+    <clipPath id="orb-clip">
+      <circle cx="512" cy="512" r="420"/>
+    </clipPath>
+  </defs>
+  <circle id="orb-shape" cx="512" cy="512" r="420" fill="url(#orb)"/>
+  <circle cx="384.173913" cy="393.304348" r="277.565217" fill="#FFFFFF" opacity=".15" clip-path="url(#orb-clip)"/>
+  <path id="drop-shape" d="M512 219.826087C451.739130 356.782609 333.043478 502.869565 333.043478 606.956522C333.043478 844.347826 690.956522 844.347826 690.956522 606.956522C690.956522 502.869565 572.260870 356.782609 512 219.826087Z" fill="url(#drop)"/>
+</svg>

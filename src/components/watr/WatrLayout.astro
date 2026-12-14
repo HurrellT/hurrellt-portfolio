@@ -1,0 +1,63 @@
+---
+import { Globe2 } from "lucide-react";
+import { localePath, otherLocale, type Locale } from "@/lib/i18n";
+import { contact, watrPaths } from "./paths";
+import "./watr.css";
+
+interface Props {
+  lang: Locale;
+  page: keyof ReturnType<typeof watrPaths>;
+  title: string;
+  description: string;
+}
+
+const { lang, page, title, description } = Astro.props;
+const es = lang === "es";
+const paths = watrPaths(lang);
+const alternate = otherLocale(lang);
+const origin = Astro.site ?? new URL("https://hurrellt.vercel.app");
+const policy = es ? "Política de privacidad" : "Privacy policy";
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="icon" href="/images/watr/watr-icon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={new URL(paths[page], origin)} />
+    {(["en", "es"] as const).map(locale => (
+      <link rel="alternate" hreflang={locale} href={new URL(watrPaths(locale)[page], origin)} />
+    ))}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL("/images/watr/cover-google.jpg", origin).href} />
+  </head>
+  <body class:list={["watr", { landing: page === "home" }]}>
+    <a class="skip" href="#main">{es ? "Ir al contenido" : "Skip to content"}</a>
+    <header class="wrap">
+      <a class="brand" href={paths.home} aria-label={es ? "Watr, inicio" : "Watr home"}>
+        <img src="/images/watr/watr-icon.svg" alt="" width="48" height="48" />watr
+      </a>
+      <nav aria-label={es ? "Principal" : "Main"}>
+        <a class="features-link" href={paths.home + "#features"}>{es ? "Cómo funciona" : "How it works"}</a>
+        <a href={paths.policy} aria-current={page === "policy" ? "page" : undefined}>{es ? "Privacidad" : "Privacy"}</a>
+        <a class="language" lang={alternate} hreflang={alternate} href={watrPaths(alternate)[page]}>
+          <Globe2 size={16} aria-hidden="true" />{es ? "English" : "Español"}
+        </a>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <div class="wrap">
+        <a class="credit" href={localePath(lang, "/project/watr")}>Watr <span>·</span> Tomás Hurrell</a>
+        <nav aria-label={es ? "Pie de página" : "Footer"}>
+          <a href={paths.policy}>{policy}</a>
+          <a href={paths.deletion}>{es ? "Eliminar cuenta" : "Delete account"}</a>
+          <a href={"mailto:" + contact}>{es ? "Contacto" : "Contact"}</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

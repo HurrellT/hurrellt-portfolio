@@ -1,0 +1,218 @@
+---
+import { ArrowDown, ArrowUpRight, BellRing, Droplet, MapPin, Smartphone, Watch } from "lucide-react";
+import type { Locale } from "@/lib/i18n";
+import { watrPaths } from "./paths";
+import WatrLayout from "./WatrLayout.astro";
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const es = lang === "es";
+const paths = watrPaths(lang);
+const title = es ? "Watr — Pausas para tomar agua en Android y Wear OS" : "Watr — Water breaks for Android and Wear OS";
+const description = es
+  ? "Elegí cuándo recibir recordatorios, registrá cada vaso y seguí tu progreso desde el teléfono o el reloj."
+  : "Set reminders that fit your day, log each glass and follow your progress from your phone or watch.";
+const features = [
+  {
+    icon: BellRing,
+    name: es ? "Elegí tus horarios" : "Find your rhythm",
+    detail: es
+      ? "Elegí los días, el horario y el intervalo entre pausas. Si estás en una reunión, podés suspender los avisos un rato."
+      : "Choose your days, hours and time between breaks. Pause reminders when you need to focus.",
+  },
+  {
+    icon: MapPin,
+    name: es ? "Decidí dónde" : "Pick your places",
+    detail: es
+      ? "Usá sonido en casa y vibración en la oficina. Si querés, recibí avisos solo en los lugares que guardaste."
+      : "Use sound at home and vibration at work. You can also limit reminders to places you’ve saved.",
+  },
+  {
+    icon: Droplet,
+    name: es ? "Registrá cada vaso" : "Count each glass",
+    detail: es
+      ? "Sumá tu cantidad habitual con un toque o ingresá otra medida. Revisá tu historial para ver cómo avanzás hacia tu meta diaria."
+      : "Add your usual serving in one tap or enter a different amount. Check your history to see how you’re doing against your daily goal.",
+  },
+];
+---
+<WatrLayout page="home" {lang} {title} {description}>
+  <section class="hero">
+    <div class="wrap">
+      <div class="intro">
+        <div class="platforms">
+          <Smartphone size={17} aria-hidden="true" />Android
+          <span></span><Watch size={18} aria-hidden="true" />Wear OS
+        </div>
+        <h1>{es ? "Una pausa" : "Make time"} <em>{es ? "para tomar agua." : "for water."}</em></h1>
+        <p>{description}</p>
+        <div class="actions">
+          <a class="button" href="https://play.google.com/store/apps/details?id=com.watr.app">
+            <svg width="19" height="21" viewBox="0 0 19 21" fill="currentColor" aria-hidden="true">
+              <path d="M1 1.2c-.3.3-.5.8-.5 1.3v16c0 .5.2 1 .5 1.3l9.2-9.3L1 1.2ZM2.2.6l8.9 9 2.6-2.7L3.5.9A2 2 0 0 0 2.2.6Zm0 19.8 8.9-9 2.6 2.7-10.2 6a2 2 0 0 1-1.3.3Zm9.8-9.9 2.9-2.9 2.8 1.6c1 .6 1 2 0 2.6l-2.8 1.6-2.9-2.9Z" />
+            </svg>
+            Google Play
+          </a>
+          <a class="more" href="#features">{es ? "Cómo funciona" : "How it works"}<ArrowDown size={18} aria-hidden="true" /></a>
+        </div>
+        <small>{es ? "Prueba cerrada · Solo para participantes invitados" : "Closed testing · Invited testers only"}</small>
+      </div>
+      <div class="devices">
+        <div class="ripples" aria-hidden="true"></div>
+        <div class="phone">
+          <img src={es ? "/images/watr/screens/today-es.png" : "/images/watr/screens/today.png"}
+            alt={es ? "Pantalla Hoy de Watr con 1.000 de 2.000 mL registrados" : "Watr’s Today screen with 1,000 of 2,000 mL logged"}
+            fetchpriority="high" width="1080" height="2424" />
+        </div>
+        <div class="watch">
+          <img src="/images/watr/screens/watch.png" width="480" height="480"
+            alt={es ? "Watr en Wear OS con la próxima pausa y los registros de hoy" : "Watr on Wear OS showing the next break and today’s check-ins"} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap features" id="features">
+    <h2>{es ? "Cómo funciona" : "How it works"}</h2>
+    <div class="steps">
+      {features.map(({icon: Icon, name, detail}) => (
+        <div>
+          <Icon size={32} strokeWidth={1.6} aria-hidden="true" />
+          <h3>{name}</h3>
+          <p>{detail}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap questions">
+    <h2>{es ? "Preguntas frecuentes" : "Common questions"}</h2>
+    <div>
+      <details>
+        <summary>{es ? "¿Necesito una cuenta?" : "Do I need an account?"}</summary>
+        <p>{es
+          ? "Podés usar Watr sin iniciar sesión. Si elegís iniciar sesión con Google en Android, se sincronizan tu historial, tus preferencias y tus lugares guardados. Watr también comparte tu correo con RevenueCat para gestionar el acceso a Pro y ayudarte con tu suscripción."
+          : "You can use Watr as a guest. Signing in with Google on Android syncs your history, preferences and saved places. Watr also shares your email with RevenueCat to manage Pro access and help with subscription questions."}</p>
+        <a href={paths.policy}>{es ? "Leer la política de privacidad" : "Read the privacy policy"}<ArrowUpRight size={16} aria-hidden="true" /></a>
+      </details>
+      <details>
+        <summary>{es ? "¿Puedo usar solo el reloj?" : "Can I use just my watch?"}</summary>
+        <p>{es
+          ? "Sí. Podés configurar recordatorios y registrar pausas desde Wear OS. Si vinculás el reloj con el teléfono, comparten la rutina y los registros. La verificación con cámara se hace en el teléfono."
+          : "Yes. Set reminders and check in directly on Wear OS. Pair your watch with your phone to share your routine and check-ins. Camera verification happens on your phone."}</p>
+      </details>
+      <details>
+        <summary>{es ? "¿Cómo funciona la cámara?" : "How does the camera check work?"}</summary>
+        <p>{es
+          ? "Si elegís verificar un sorbo, mostrá el recipiente y acercátelo a la boca. Watr reconoce el gesto en el teléfono sin guardar ni subir imágenes. Para sumar agua sin usar la cámara, ingresá la cantidad a mano."
+          : "If you choose to verify a sip, show your glass and bring it to your mouth. Watr checks the gesture on your phone without saving or uploading images. To log water without the camera, enter the amount manually."}</p>
+      </details>
+      <details>
+        <summary>{es ? "¿Cómo elimino mi cuenta?" : "How do I delete my account?"}</summary>
+        <p>{es
+          ? "Podés eliminar tu cuenta desde Ajustes en Android o enviar una solicitud por correo si ya no tenés la app."
+          : "Delete your account from Settings on Android or request deletion by email if you no longer have the app."}</p>
+        <a href={paths.deletion}>{es ? "Eliminar mi cuenta de Watr" : "Delete my Watr account"}<ArrowUpRight size={16} aria-hidden="true" /></a>
+      </details>
+    </div>
+  </section>
+</WatrLayout>
+
+<style>
+  .hero {
+    margin-top: -96px;
+    padding-top: 96px;
+    overflow: hidden;
+    background: radial-gradient(ellipse 68% 105% at 79% 85%, #becdf7, transparent 82%),
+                linear-gradient(120deg, #f7f9fe 12%, #e6ecff);
+  }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding-block: 2rem 4.5rem; }
+  .intro { position: relative; z-index: 1; padding-bottom: 1rem; }
+  .platforms, .actions, .more, details a { display: flex; align-items: center; gap: .5rem; }
+  .platforms { color: var(--blue); font-size: .95rem; font-weight: 600; }
+  .platforms span { margin-inline: .4rem; width: 4px; height: 4px; background: currentColor; border-radius: 50%; }
+  .intro h1 { font-size: clamp(3.25rem, 7vw, 6.4rem); letter-spacing: -.075em; line-height: 1.02; margin: 1.5rem 0; }
+  .intro em { display: block; color: var(--blue); font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -.055em; }
+  :global(html[lang="es"]) .intro em { font-size: .81em; }
+  .intro p { max-width: 24em; font-size: clamp(1.125rem, 1.55vw, 1.35rem); letter-spacing: -.015em; line-height: 1.55; }
+  .actions { gap: 1rem 1.8rem; margin: 2.2rem 0 .85rem; flex-wrap: wrap; }
+  .actions .more { color: var(--ink); font-weight: 600; text-decoration: none; }
+  .actions .more:hover { text-decoration: underline; }
+  .intro small { display: block; color: var(--text); }
+  .devices {
+    position: relative;
+    width: min(100%, 550px);
+    justify-self: center;
+    aspect-ratio: .9;
+    isolation: isolate;
+    container-type: inline-size;
+  }
+  .ripples {
+    position: absolute;
+    width: 230%;
+    height: 230%;
+    left: -62%;
+    top: -27%;
+    transform: scaleY(.37) rotate(-18deg);
+    background: repeating-radial-gradient(circle closest-side, transparent 0 13%, #ffffff75 15%, #8a9fd13b 15.6%, transparent 17%);
+    mask-image: radial-gradient(circle closest-side, black 32%, transparent 100%);
+  }
+  .phone, .watch {
+    position: absolute;
+    background: linear-gradient(120deg, #f0f2fb, #555d72 15%, #191d28 30%, #bbbed1 55%, #3d4356 75%, #969baa);
+    padding: .55cqw;
+    box-shadow: 0 5cqw 7cqw -3cqw #27376766, 0 1cqw 2cqw #26345a33;
+  }
+  .devices img { display: block; width: 100%; height: auto; }
+  .phone { width: 49%; top: 1%; left: 32%; border-radius: 7cqw; transform: rotate(6deg); }
+  .phone img { border: 1.15cqw solid #11141c; border-radius: 6.55cqw; }
+  .phone::after {
+    content: ""; position: absolute; top: 3%; left: 48%; width: 4%; aspect-ratio: 1;
+    border-radius: 50%; background: #11141c; box-shadow: inset 0 0 0 1px #30374b;
+  }
+  .watch { width: 36%; left: 5%; bottom: 10%; border-radius: 50%; transform: rotate(-9deg); padding: .9cqw; }
+  .watch img { border: 1cqw solid #111318; border-radius: 50%; }
+  .watch::before, .watch::after { content: ""; position: absolute; z-index: -1; }
+  .watch::before {
+    inset: -26% 23%; border-radius: 20% / 8%;
+    background: linear-gradient(90deg, #20283b, #474f61 6%, #303849 30%, #252d40 85%, #111728);
+    box-shadow: 0 2cqw 3cqw #2a365b47;
+  }
+  .watch::after { top: 43%; right: -4%; width: 5%; height: 14%; border-radius: .6cqw; background: linear-gradient(#151821,#999fae,#353845); }
+  .features { padding-block: clamp(3.5rem, 7vw, 6rem); }
+  h2 { font-size: clamp(2rem, 3.6vw, 3.15rem); }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4.5vw; margin-top: 3rem; }
+  .steps :global(svg) { color: var(--blue); }
+  .steps h3 { margin: 1rem 0 .8rem; font-size: 1.4rem; letter-spacing: -.035em; }
+  p { color: var(--text); }
+  .questions { display: grid; grid-template-columns: 2fr 3fr; gap: 2rem; padding-block: 5rem; border-top: 1px solid var(--line); }
+  .questions h2 { max-width: 10em; }
+  details { border-bottom: 1px solid var(--line); padding: 1.2rem 0; }
+  details:first-child { padding-top: .55rem; }
+  summary { display: flex; justify-content: space-between; cursor: pointer; font-weight: 600; font-size: 1.13rem; gap: .75rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--blue); font-size: 1.5rem; line-height: 1.2; }
+  details[open] summary::after { content: "−"; }
+  details p, details a { margin-top: .75rem; }
+  details a { width: fit-content; }
+  @media (max-width: 800px) {
+    .hero .wrap { grid-template-columns: 1fr; padding-block: 2.5rem; gap: 2rem; }
+    .intro { text-align: center; padding-bottom: 0; }
+    .intro h1 { font-size: clamp(3rem, 12vw, 5rem); margin: 1rem 0; }
+    .intro p { margin: auto; font-size: 1.05rem; }
+    .platforms, .actions { justify-content: center; }
+    .actions { gap: 1rem; margin: 1.5rem 0 .7rem; font-size: .94rem; }
+    .actions .button { padding: .8rem 1rem; }
+    .devices { width: min(100%, 410px); }
+    .steps, .questions { grid-template-columns: 1fr; gap: 2rem; }
+    .questions { padding-block: 3rem; }
+    .questions h2 { max-width: none; }
+  }
+  @media (max-width: 680px) {
+    .hero { margin-top: -76px; padding-top: 76px; }
+  }
+  @media (max-width: 380px) {
+    .actions { flex-direction: column; }
+    .actions .more { display: none; }
+  }
+</style>

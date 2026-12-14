@@ -1,0 +1,104 @@
+---
+import { Mail } from "lucide-react";
+import type { Locale } from "@/lib/i18n";
+import { contact, subscriptions, watrPaths } from "./paths";
+import WatrLayout from "./WatrLayout.astro";
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const es = lang === "es";
+const title = es ? "Eliminar tu cuenta de Watr" : "Delete your Watr account";
+const description = es
+  ? "Solicitá la eliminación de tu cuenta de Watr y tus datos por correo o desde Android. Consultá qué se elimina y qué se conserva."
+  : "Request deletion of your Watr account and data by email or in the Android app. Learn what gets deleted and what remains.";
+const subject = es ? "Solicitud de eliminación de cuenta de Watr" : "Watr account deletion request";
+const body = es
+  ? "Quiero eliminar mi cuenta de Watr y los datos asociados a esta dirección de correo de Google."
+  : "Please delete my Watr account and the associated data linked to this Google email address.";
+const request = "mailto:" + contact + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+---
+<WatrLayout page="deletion" {lang} {title} {description}>
+  <article class="document">
+    <h1>{title}</h1>
+    <p>{es
+      ? "Podés solicitar la eliminación por correo aunque ya no tengas la app. Si todavía usás Watr en Android, también podés eliminar tu cuenta desde el teléfono."
+      : "You can request deletion by email even if you no longer have the app. If you still use Watr on Android, you can also delete your account from your phone."}</p>
+
+    <section>
+      <h2>{es ? "Solicitá la eliminación por correo" : "Request deletion by email"}</h2>
+      <p>{es
+        ? "Desde la dirección de Google que usaste en Watr, escribí a "
+        : "From the Google email address you used for Watr, write to "}
+        <a href={request}>{contact}</a>
+        {es ? " y pedí que eliminemos tu cuenta de Watr y los datos asociados." : " and ask us to delete your Watr account and associated data."}
+      </p>
+      <a class="button" href={request}>
+        <Mail size={20} aria-hidden="true" />{es ? "Redactar solicitud" : "Compose deletion request"}
+      </a>
+      <p class="hint">{es
+        ? "Se abrirá un borrador en tu app de correo. Revisalo y envialo para iniciar el trámite. Si no se abre, usá la dirección de arriba."
+        : "This opens a draft in your email app. Review and send it to start the request. If nothing opens, use the address above."}</p>
+    </section>
+
+    {es ? (
+      <>
+        <p>Antes de eliminar la cuenta, verificamos que sea tuya. Podemos responderte para confirmar la solicitud. Si perdiste el acceso a tu correo de Google, avisanos para evaluar cómo verificar tu identidad. <strong>Nunca envíes contraseñas, códigos de acceso ni datos de tarjetas.</strong></p>
+        <h2>Eliminar la cuenta desde Android</h2>
+        <ol>
+          <li>En el teléfono, abrí Watr e iniciá sesión con la cuenta que querés eliminar.</li>
+          <li>Entrá en <strong>Ajustes → Cuenta y sincronización → Eliminar cuenta de Watr</strong>.</li>
+          <li>Confirmá la eliminación y volvé a identificarte con la misma cuenta de Google.</li>
+        </ol>
+        <h2>Qué se elimina</h2>
+        <p>Se eliminan tu cuenta de Watr en Firebase Authentication y el perfil sincronizado en Firestore, incluidos el historial de hidratación, los totales diarios, las metas, las preferencias y los lugares guardados. También solicitamos que se quite tu correo de RevenueCat. Tu cuenta de Google sigue activa.</p>
+        <h2>Qué puede quedar guardado</h2>
+        <ul>
+          <li><strong>Registro de eliminación.</strong> Conservamos una marca asociada a tu antiguo identificador de Firebase para evitar que otro dispositivo vuelva a subir los datos eliminados. No contiene tu historial ni tus lugares y no tiene vencimiento automático.</li>
+          <li><strong>Compras.</strong> Quitar tu correo no elimina el perfil de cliente de RevenueCat. Google Play y RevenueCat pueden conservar identificadores y registros de compras mientras sean necesarios para restaurar el acceso, prevenir fraudes y cumplir obligaciones contables o legales. Para pedir la eliminación de otros datos, escribinos a la dirección de arriba.</li>
+          <li><strong>Health Connect.</strong> Al eliminar tu cuenta se deja de compartir con ese perfil. Si activaste esta función, borrá los registros ya compartidos desde los ajustes de Health Connect y revisá las copias en otras apps que hayas autorizado.</li>
+          <li><strong>Copias locales.</strong> Si eliminás la cuenta en la app, se borra ese perfil del teléfono. Otros dispositivos lo borran al recibir la marca. Si están sin conexión o cerraste sesión, pueden quedar copias. Borrá el almacenamiento de Watr en cada teléfono y reloj para quitarlas, incluidos los datos de invitado.</li>
+        </ul>
+        <h2>Suscripciones y uso sin cuenta</h2>
+        <p><strong>Eliminar la cuenta no cancela Watr Pro.</strong> Administrá o cancelá tu suscripción en <a href={subscriptions}>Google Play</a>.</p>
+        <p>Si nunca iniciaste sesión en Watr con Google, no hay una cuenta de Watr que eliminar. Podés borrar los datos locales como se indica arriba. Cerrar sesión o desinstalar la app no elimina una cuenta existente.</p>
+        <p>Para más información, consultá la <a href={watrPaths(lang).policy}>política de privacidad de Watr</a>.</p>
+      </>
+    ) : (
+      <>
+        <p>We verify ownership before deleting the account and may reply to confirm the request. If you lost access to your Google email, let us know so we can review how to verify ownership. <strong>Never send passwords, sign-in codes or payment card details.</strong></p>
+        <h2>Delete your account on Android</h2>
+        <ol>
+          <li>On your phone, open Watr and sign in to the account you want to delete.</li>
+          <li>Go to <strong>Settings → Account and sync → Delete Watr account</strong>.</li>
+          <li>Confirm deletion and verify your identity with the same Google account.</li>
+        </ol>
+        <h2>What gets deleted</h2>
+        <p>Deletion removes your Watr account from Firebase Authentication and your synced profile from Firestore, including hydration history, daily totals, goals, preferences and saved places. We also request removal of your email from RevenueCat. Your Google account stays active.</p>
+        <h2>What may remain</h2>
+        <ul>
+          <li><strong>Deletion record.</strong> We keep a marker tied to your former Firebase user ID to prevent another device from uploading deleted data again. It contains no hydration history or saved places and has no automatic expiry.</li>
+          <li><strong>Purchases.</strong> Removing your email leaves the RevenueCat customer record in place. Google Play and RevenueCat may retain identifiers and purchase records as long as needed to restore access, prevent fraud and meet accounting or legal obligations. Contact us at the address above to request deletion of other records.</li>
+          <li><strong>Health Connect.</strong> Account deletion stops sharing for that profile. If you opted in, remove existing entries in Health Connect settings and check other authorized apps for copies.</li>
+          <li><strong>Device copies.</strong> In-app deletion also clears that profile on the initiating phone. Other devices clear it when they receive the marker. Copies can remain on offline or signed-out devices. Clear Watr’s app storage on each phone and watch to remove those copies, including guest data.</li>
+        </ul>
+        <h2>Subscriptions and guest use</h2>
+        <p><strong>Deleting your account does not cancel Watr Pro.</strong> Manage or cancel your subscription in <a href={subscriptions}>Google Play</a>.</p>
+        <p>If you never signed in to Watr with Google, you have no Watr account to delete. You can clear local data as described above. Signing out or uninstalling the app does not delete an existing account.</p>
+        <p>For more details, read the <a href={watrPaths(lang).policy}>Watr privacy policy</a>.</p>
+      </>
+    )}
+  </article>
+</WatrLayout>
+
+<style>
+  section {
+    margin: 2rem 0;
+    padding: clamp(1.2rem, 4vw, 2.1rem);
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 1.5rem;
+  }
+  .document section h2 { margin-top: 0; }
+  .document section .hint { font-size: .95rem; margin-bottom: 0; }
+  .document .button { font-size: 1rem; line-height: 1.4; text-align: center; }
+</style>

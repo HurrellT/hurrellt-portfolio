@@ -1,82 +1,101 @@
 ---
-layout: ../../layouts/PrivacyPolicyLayout.astro
+layout: ../../components/watr/PolicyLayout.astro
 title: Watr — Privacy Policy
-projectName: Watr
-projectSlug: watr
 lang: en
-description: How Watr handles location, camera images, subscriptions, local history, and requests to delete data.
+description: How Watr for Android and Wear OS handles hydration data, Google sign-in, saved places, camera checks, subscriptions and account deletion.
 ---
 
-# Watr — Privacy Policy
+# Watr privacy policy
 
-**Effective and last updated: November 4, 2026.**
+Updated December 14, 2026
 
-Watr is developed and operated by **Tomás Hurrell (HurrellT)**. Contact: [hurrelltomas.dev@gmail.com](mailto:hurrelltomas.dev@gmail.com?subject=Watr%20privacy).
+**Tomás Hurrell (HurrellT)** develops and operates Watr for Android and Wear OS (`com.watr.app`). For privacy questions, contact [hurrelltomas.dev@gmail.com](mailto:hurrelltomas.dev@gmail.com).
 
-This policy covers the current Android version of Watr (`com.watr.app`), a hydration-habit app with reminders, optional location profiles, visual verification, and subscriptions. It explains what the app and its service providers handle, why, and what you can control.
+You can use Watr without an account. If you choose Google sign-in on Android, Watr backs up your data, including saved places, and sends your email to RevenueCat for subscription support. You can [delete your Watr account and associated data](/watr/delete-account) from the app or by email.
 
-## 1. Routine, saved places, and break history
+## 1. Hydration and reminders
 
-Watr stores your reminder interval, days and hours, alert mode, pauses, language preference, onboarding choices, and pending break on your device. Saved places include the name you enter, coordinates, radius, and alert mode. History contains break timestamps and outcomes, and may include a saved place name or the reason a reminder was suppressed. The app retains up to **1,000 history entries**.
+Watr stores the data you enter to schedule breaks and show progress. This includes your daily goal, usual glass size and units, water amounts, schedule, selected days, wake-up preferences and alert modes. The app also saves your language, appearance, setup choices, last visit, reminder delivery times, pauses and pending breaks.
 
-This app data is used to schedule reminders, apply your preferences, and show progress. Watr does not upload your routine, saved places, coordinates, or break history to a developer-operated server or to RevenueCat.
+History includes timestamps, amounts, how you checked in, and completed, skipped or missed breaks. It may include a place name or the reason a reminder stayed silent. Watr keeps up to **1,000 recent history entries and 400 daily summaries** per profile. A daily total may include entries no longer visible individually.
 
-## 2. Optional location, including background location
+## 2. Google sign-in and cloud sync
 
-Location profiles are optional. Watr requests precise location to save where you are and to check whether you are inside a saved area. Android may also provide approximate location, but an insufficiently accurate position cannot be used to confirm that area.
+As a guest, Watr keeps your hydration profile on your device and any linked watch. You can separately choose to share water entries with Health Connect. Some services, including subscriptions and map requests, can still connect to the internet.
 
-If you enable **“Only in my places”**, Watr requests background location separately. With that permission, it uses Google Play services to register geofences and check your current position when deciding whether to issue a scheduled reminder, **even when the app is closed or not visible**. This lets Watr stay quiet outside your places and use the alert mode selected for each place. If a sufficiently recent and accurate position cannot be confirmed, location-restricted reminders stay silent.
+If you sign in with Google, Firebase Authentication creates or accesses your Watr account. It processes your Google identifiers, email, sign-in credentials and profile information Google provides, which may include your name and photo. Firebase assigns a user ID. It uses IP addresses and device or browser information for security and abuse prevention. [Firebase’s privacy information](https://firebase.google.com/support/privacy) describes how it retains logged authentication IP addresses for a few weeks.
 
-Watr does not maintain a route or continuous location-history database. Saved coordinates remain on the device; current location readings are processed to make the reminder decision. Google Play services handles location and geofencing requests on the device and may process associated information under [Google’s Privacy Policy](https://policies.google.com/privacy). Watr does not collect Wi-Fi names, router identifiers, or Wi-Fi passwords itself.
+**On first sign-in on a phone, Watr adds the guest profile to the account.** Cloud Firestore, hosted in the United States, stores the following under your Firebase user ID so you can restore and sync that profile.
 
-You can use reminders without location profiles. Disable “Only in my places”, delete places, or revoke location permissions in Android settings to stop that feature. Revoking background location leaves location-restricted reminders silent.
+- Hydration entries, check-in outcomes, daily summaries, goals and glass settings.
+- Schedule and wake-up preferences, language and appearance.
+- Saved place names, addresses, precise coordinates, radii and alert settings, including manually chosen pins.
+- Record identifiers, timestamps and markers for edits, cleared history and deleted entries to reconcile changes between devices.
 
-## 3. Camera and on-device visual verification
+Watr queues offline changes locally and retries when connected. Each device controls its own permissions, active alarms and reminders, pauses, snoozes and alert delivery. The account backup excludes camera frames, live location readings and step samples.
 
-Watr accesses the camera only while you open a break’s camera flow and grant permission. It processes live frames locally with MediaPipe and ML Kit to detect a container and a gesture consistent with drinking. Frames and temporary detection results are held in memory while needed for that session. Watr does not save photos or video, upload camera frames, access your photo library, or request microphone access.
+Signing out returns you to a separate guest profile. A local copy of the signed-in profile can remain on that phone so you can resume when you sign back in. Signing out does not delete your data.
 
-Face detection locates a face; it is not facial identification. Watr does not enroll identities, create a persistent biometric profile, or retain a face template. Verification cannot establish the liquid’s composition, swallowing, or a volume consumed. The saved break result is separate from the temporary camera images.
+## 3. Wear OS and activity
 
-You can deny or revoke camera permission. Visual verification will then be unavailable, but you can still silence and skip a reminder.
+A standalone watch can run reminders and record check-ins without signing in to Watr with Google. A linked watch and phone exchange routine settings, history, progress, alert status, check-ins and Pro access through Google Play services. This can add watch entries to a signed-in phone’s backup.
 
-## 4. Notifications, alarms, and background operation
+If you enable the walking check for a wake-up alarm, Watr may request physical activity permission to count steps during the check. A linked watch can receive progress. Watr does not track your activity throughout the day.
 
-Notification permission is used to display hydration reminders and actions to open or skip a break. Exact-alarm access lets Android schedule reminders precisely. A foreground service, vibration, and a short wake lock may be used to deliver a bounded alert; boot and time-change events restore the schedule. These permissions do not give Watr access to your other apps’ notifications, contacts, messages, or calendar. You control notification, sound, vibration, and alarm permissions in Android settings.
+## 4. Location and maps
 
-## 5. Purchases and RevenueCat
+Places are optional. You can enter coordinates or select a pin without granting location permission. Android’s address search provider receives the text you submit. Map requests send the area you view, your IP address and request information to the [OpenStreetMap Foundation](https://osmfoundation.org/wiki/Privacy_Policy).
 
-Google Play processes payments and subscriptions. Watr uses RevenueCat to load plans, validate purchases, restore access, and check whether Pro is active. The SDK can contact RevenueCat when the app starts, before a purchase. It uses a generated pseudonymous app identifier and processes purchase tokens, transaction and subscription status, and technical information such as app/device versions, locale, and connection metadata. Watr does not send it camera images, saved coordinates, or break history, and does not receive full payment-card details. See [RevenueCat’s Privacy Policy](https://www.revenuecat.com/privacy-policy) and [Google’s Privacy Policy](https://policies.google.com/privacy).
+With permission, Watr uses precise location to save your current position as a place or decide whether a reminder should sound. **“Only in my places” uses background location even when the app is closed or not visible.** Watr asks for this access separately. Google Play services monitors saved boundaries and provides position checks. If Watr cannot confirm a recent, accurate match, a location-restricted reminder stays silent.
 
-## 6. Google SDKs and technical data
+Watr does not keep a route history. Live checks stay out of account sync, but saved places and their coordinates sync when you sign in. You can delete places, turn off “Only in my places” and revoke location access in Android settings. Revoking permission alone leaves saved places intact.
 
-Although camera frames stay local, ML Kit and MediaPipe may send Google operational diagnostics and usage metrics: device/app information, installation identifiers, API configuration, performance, and errors. These are used to operate and improve those SDKs. See [ML Kit’s data disclosure](https://developers.google.com/ml-kit/android-data-disclosure), the [MediaPipe privacy notice](https://github.com/google-ai-edge/mediapipe#privacy-notice), and [Google’s Privacy Policy](https://policies.google.com/privacy).
+## 5. Camera checks
 
-Watr has no advertising SDK or developer-operated advertising or behavioral-analytics service. The developer does not sell personal data or use location, camera images, or break history for advertising.
+If you grant permission and start camera verification, MediaPipe and ML Kit process live images on your phone to detect a container, a face and a drinking gesture. Watr discards the temporary frames and detection details after the check. It does not record or upload images or video, identify faces, create a biometric profile or access your microphone or photo library.
 
-## 7. Storage, security, and retention
+The result and time can appear in your history. The check cannot determine the liquid, whether you swallowed or how much you drank. You can enter amounts manually without camera access.
 
-App records are stored in Android’s app-private storage without an additional Watr-managed encryption layer. Watr disables its Android app-data backup. Camera frames are temporary; history is capped as described above; routine and saved places remain until you delete them or clear app data.
+## 6. Android permissions and diagnostics
 
-Subscription information is retained by the store and RevenueCat as needed for access, restoration, accounting, fraud prevention, and legal obligations. Removing Watr does not itself erase those providers’ records or cancel a subscription. Their processing may occur outside your country, including in the United States, under their terms and applicable safeguards. Provider network services use secure connections; no storage or transmission method can be guaranteed completely secure.
+Notifications show reminders and actions. Exact alarms schedule alerts. A foreground service, vibration and a short wake lock can deliver an alert. Watr restores schedules after restarts and clock changes. You can change permissions in Android settings, which may limit the related features.
 
-If you contact the developer, your email and the information you provide are used to address the request and kept only as needed for that purpose and applicable legal obligations.
+[ML Kit](https://developers.google.com/ml-kit/android-data-disclosure) and [MediaPipe](https://github.com/google-ai-edge/mediapipe#privacy-notice) may send Google app and device details, installation identifiers, configuration, performance and error reports to operate and improve their tools. See [Google’s Privacy Policy](https://policies.google.com/privacy).
 
-## 8. Deletion and your choices
+## 7. Subscriptions and RevenueCat
 
-- **History:** open Watr’s privacy screen and choose **“Clear history on this phone”**.
-- **Saved places:** delete each place from Places. You can also disable their use and revoke location permission.
-- **All local app data:** use Android’s **Clear storage / Clear app data**, or uninstall Watr. The developer cannot remotely erase data that exists only on your device.
-- **Subscription:** manage or cancel it in [Google Play subscriptions](https://play.google.com/store/account/subscriptions). Clearing data or uninstalling does not cancel billing.
-- **Provider-held data or privacy requests:** email [hurrelltomas@gmail.com](mailto:hurrelltomas@gmail.com?subject=Watr%20data%20deletion%20request). Include “Watr” and enough information to identify the relevant purchase, such as a Google Play order number if applicable. We may need to verify the request. Do not send passwords or full card details. We will address deletion requests, including relevant RevenueCat records, subject to legal retention requirements; Google handles its own account and payment records.
+Google Play handles payments. Watr does not receive full payment card details. RevenueCat checks purchases, provides plans and subscription analytics, restores Pro access and helps resolve support requests.
 
-Watr does not require you to create a Watr account. Depending on applicable law, you may have rights to access, correct, delete, restrict, or obtain a copy of personal data, object to certain uses, withdraw consent, or complain to a data-protection authority. Use the contact above to exercise those rights. Revoking a permission affects future access and may disable the related feature.
+- **Guests.** RevenueCat can connect as soon as Watr starts, even before you buy anything. It uses a generated customer identifier.
+- **Signed-in users.** Watr sends RevenueCat your Firebase user ID and Google email so we can find your subscription and help you recover access. RevenueCat may link your previous guest purchases to that account.
+- **Purchase and technical data.** RevenueCat may process purchase tokens, transaction history, subscription status, device and app versions, locale, IP address and approximate country. Watr does not send RevenueCat your hydration records, saved coordinates or camera images.
 
-## 9. Children and health information
+See [RevenueCat’s Privacy Policy](https://www.revenuecat.com/privacy-policy). Watr has no advertising SDK. We do not sell personal data or use your email, hydration, camera or location data for marketing.
 
-Watr is a general habit tool and is not specifically directed at children. It does not request a medical history, body measurements, or access to Health Connect. Break records describe app activity; Watr does not measure fluid volume or provide medical advice. Contact the developer about any child-related privacy concern.
+## 8. Storage, security and deletion
 
-## 10. This website and future changes
+Watr uses app-private local storage without an extra Watr-managed encryption layer. Android app-data backup is disabled. Optional Watr account sync is separate. Network services use encrypted connections. Providers may process data outside your country, including in the United States.
 
-This policy page is hosted on Vercel. Visiting it may produce ordinary hosting/security logs, including an IP address and browser/request information. The portfolio stores your light/dark theme preference in browser local storage. This website does not receive your Watr camera images, saved places, or break history. See [Vercel’s Privacy Notice](https://vercel.com/legal/privacy-policy).
+Local preferences and places remain until changed or removed. Synced profile data stays in your account until replaced, cleared or deleted, subject to the history limits above.
 
-The date above identifies this policy’s current version. If Watr introduces an iOS release, remote image/video analysis, account features, or materially different data practices, the relevant disclosures will be updated before those changes are released, with notice and consent where required.
+- **History and places.** Clear history from Watr’s privacy screen or remove individual places in Places. Signed-in changes sync when connected.
+- **Account.** Go to **Settings → Account and sync → Delete Watr account** and confirm with Google, or [request deletion without the app](/watr/delete-account). We verify ownership before acting on email requests.
+- **After deletion.** Watr removes the Firebase sign-in account and synced profile contents and requests removal of your email from RevenueCat. A marker keyed to your former Firebase ID remains without automatic expiry to prevent older devices from restoring deleted data. It contains no hydration history or saved places.
+- **Local copies.** Deleting in the app clears the active account profile on that phone. Other devices clear it when they receive the marker. Clear Watr storage on each phone and watch to remove remaining copies and guest data. Uninstalling alone does not delete an online account.
+- **Billing records.** Account deletion does not automatically delete a RevenueCat customer record or cancel billing. Google Play and RevenueCat may retain identifiers and purchase records as long as needed for access restoration, fraud prevention, accounting and legal obligations. [Manage your Google Play subscriptions](https://play.google.com/store/account/subscriptions) separately.
+
+## 9. Your rights and support
+
+Email [hurrelltomas.dev@gmail.com](mailto:hurrelltomas.dev@gmail.com) to request access, corrections, a copy or deletion, including of remaining provider records. We may verify ownership. Do not send passwords, sign-in codes or card details. We keep correspondence only as needed to address your request and meet legal obligations. Google manages its own accounts and payment records.
+
+Depending on your location, you may also be able to restrict processing, object, withdraw consent or complain to a data protection authority.
+
+## 10. Health, children and this website
+
+**Optional Health Connect sharing.** In supported Android builds, you can choose **Settings → Account and sync → Health Connect** and grant permission to write hydration. Sharing starts off and works without Google sign-in. While Watr is open, it writes the amount, time, time zone offset and record ID of new confirmed water entries, including entries synced to the active profile. Watr does not request permission to read Health Connect records or export older history. Other apps you authorize, such as Google Health, may read these entries and store their own copies.
+
+Watr keeps a local record of the connection, entry IDs and times to prevent duplicates and process removals while connected. Undo and Clear history request removal of corresponding entries shared during the current connection. Stopping sharing, revoking permission, switching profiles or deleting your Watr account ends that connection. Copies already shared may remain. Use Health Connect settings to manage permissions and delete entries, and manage copies in other apps separately.
+
+Watr is a habit tracker. It uses water amounts and goals you enter and provides no medical advice. It is not specifically directed at children. Please contact us with any child-related privacy concerns.
+
+[Vercel](https://vercel.com/legal/privacy-policy) hosts these pages and may log IP addresses and browser or request details for delivery and security. This site does not receive your app history, saved places or camera frames. We will update this policy when our practices change and provide notice or request consent where required.
