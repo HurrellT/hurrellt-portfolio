@@ -2,11 +2,14 @@
 import '@/styles/globals.css';
 
 import { ClientRouter } from 'astro:transitions';
+import { inject } from '@vercel/analytics';
 
 import Footer from '@/components/Footer.astro';
 import { messages, type Locale } from '@/lib/i18n';
 import Cursor from '../components/Cursor.astro';
 import NavBar from '../components/NavBar.astro';
+
+inject();
 
 
 interface Props {
