@@ -3,3 +3,6 @@ allowBuilds:
 
 overrides:
   '@tailwindcss/typography@0.5.20>postcss-selector-parser': ^6.1.5
+  # SVGO 4.1 still requests the vulnerable selector stack. Keep these scoped to this release.
+  'svgo@4.1.0>css-select': ^7.0.0
+  'svgo@4.1.0>css-what': ^8.1.0
