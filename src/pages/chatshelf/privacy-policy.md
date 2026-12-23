@@ -34,7 +34,19 @@ ChatShelf has no developer-operated sync, analytics or advertising service. It d
 
 You can remove saved chats, delete folders and clear skipped links in Settings. Uninstalling the extension clears its local storage. These actions leave the original conversations and any sent prompts with their providers. Manage those separately on each site.
 
-JSON backups contain private links, titles, folder organization and favorites in plain text. Keep them private and delete any exported files separately. Restoring a backup merges it into the current library.
+### Encryption and backups
+
+Starting with version 1.3.0, ChatShelf encrypts the local library with AES-256-GCM. When you first open the updated extension, it encrypts the previous library in place. The browser keeps the key separately in the extension’s IndexedDB. ChatShelf can use this key automatically, so anyone who can use your browser profile can also open your library. Language, theme and layout preferences remain outside the encrypted library.
+
+Keep a backup before clearing profile data. Losing the local key can make the library unreadable. New JSON exports protect your links, titles, folders and favorites with a separate password that you choose. ChatShelf does not save or recover that password.
+
+Older versions stored the library and exported JSON files in plain text. Restoring a backup merges it into the current library. ChatShelf can still import older files, but it cannot update or delete copies you previously exported. Store those files securely or replace them with encrypted backups.
+
+## Limited Use
+
+ChatShelf’s use and transfer of information received from Google APIs complies with the [Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq), including its [Limited Use requirements](https://developer.chrome.com/docs/webstore/program-policies/limited-use).
+
+ChatShelf uses this information only to help you save, organize and reopen conversations. Optional folder suggestions share the information described above with the assistant you choose. ChatShelf does not sell user data or use it for advertising, credit decisions or lending.
 
 ## External sites
 

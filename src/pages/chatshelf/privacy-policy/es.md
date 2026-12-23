@@ -34,7 +34,19 @@ ChatShelf no tiene servicios propios de sincronización, analítica ni publicida
 
 Podés quitar chats guardados, borrar carpetas y limpiar la lista de enlaces omitidos en Configuración. Al desinstalar la extensión se elimina su almacenamiento local. Estas acciones mantienen intactas las conversaciones originales y las instrucciones enviadas. Podés administrarlas en el sitio de cada proveedor.
 
-Las copias de seguridad en JSON incluyen enlaces privados, títulos, carpetas y favoritos en texto plano. Guardalas en un lugar seguro y eliminá los archivos exportados por separado. Al restaurar una copia, su contenido se combina con la biblioteca actual.
+### Cifrado y copias de seguridad
+
+A partir de la versión 1.3.0, ChatShelf cifra la biblioteca local con AES-256-GCM. Cuando abrís la extensión actualizada por primera vez, se cifra la biblioteca anterior. El navegador guarda la clave por separado en IndexedDB, dentro del espacio de la extensión. ChatShelf puede usar la clave automáticamente, así que cualquiera que use tu perfil del navegador también puede abrir tu biblioteca. Las preferencias de idioma, tema y vista quedan fuera de la biblioteca cifrada.
+
+Guardá una copia de seguridad antes de borrar los datos del perfil. Si se pierde la clave local, podrías perder el acceso a la biblioteca. Las nuevas exportaciones JSON protegen tus enlaces, títulos, carpetas y favoritos con una contraseña independiente que elegís al exportar. ChatShelf no guarda esa contraseña ni puede recuperarla.
+
+Las versiones anteriores guardaban la biblioteca y los archivos JSON en texto plano. Al restaurar una copia, su contenido se combina con la biblioteca actual. ChatShelf puede importar archivos antiguos, pero no puede actualizar ni borrar las copias que ya exportaste. Guardalas en un lugar seguro o reemplazalas por copias cifradas.
+
+## Uso limitado (Limited Use)
+
+El uso y la transferencia de información que ChatShelf recibe de las API de Google cumplen con la [Política de Datos de Usuario de Chrome Web Store](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq), incluidos sus [requisitos de uso limitado](https://developer.chrome.com/docs/webstore/program-policies/limited-use).
+
+ChatShelf usa esta información únicamente para que puedas guardar, organizar y volver a abrir tus conversaciones. Si pedís sugerencias de carpetas, comparte los datos descritos arriba con el asistente que elijas. ChatShelf no vende datos de usuarios ni los usa para publicidad, evaluaciones crediticias o préstamos.
 
 ## Sitios externos
 
