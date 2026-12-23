@@ -1,0 +1,272 @@
+---
+import { getEntry } from "astro:content";
+import {
+  ArrowDown, ArrowUpRight, Braces, CodeXml, FolderTree, Images,
+  ListFilter, Monitor, PanelTop, Search, Sparkles, ToggleRight,
+} from "lucide-react";
+import { messages, type Locale } from "@/lib/i18n";
+import { ScreenshotGallery } from "@/components/react/ScreenshotGallery";
+import "@/styles/globals.css";
+import { productPaths } from "./paths";
+import ProductLayout from "./ProductLayout.astro";
+
+interface Props { product: "chatshelf" | "request-recon"; lang: Locale }
+const { product, lang } = Astro.props;
+const es = lang === "es";
+const shelf = product === "chatshelf";
+const paths = productPaths(product, lang);
+const entry = await getEntry("personalProjects", (es ? "es/" : "") + product);
+if (!entry?.data.gallery) throw new Error("Missing extension gallery for " + paths.home);
+const { title: name, description, gallery, sourcecode } = entry.data;
+const title = name + " — " + (shelf
+  ? (es ? "Organizá tus chats de IA" : "Organize your AI chats")
+  : (es ? "Probá respuestas de API en Chrome" : "Test API responses in Chrome"));
+const features = shelf ? [
+  {
+    icon: PanelTop,
+    name: es ? "Guardá un chat" : "Save a conversation",
+    detail: es ? "Usá la barra del navegador para guardar el chat actual o importá varios desde las pestañas abiertas."
+      : "Save the current chat from your browser toolbar or import several at once from open tabs.",
+  },
+  {
+    icon: FolderTree,
+    name: es ? "Ordená por proyecto" : "Organize by project",
+    detail: es ? "Arrastrá chats a una carpeta, creá subcarpetas y marcá tus favoritas para tenerlas a mano en el inicio."
+      : "Drag chats into folders, nest them by topic and star your favorites to keep them on the home screen.",
+  },
+  {
+    icon: Search,
+    name: es ? "Retomá la conversación" : "Pick up where you left off",
+    detail: es ? "Buscá por título, carpeta o asistente. Abrí la conversación original en una pestaña nueva."
+      : "Search by title, folder or assistant. Open the original conversation in a new tab.",
+  },
+] : [
+  {
+    icon: ListFilter,
+    name: es ? "Aislá una solicitud" : "Find a request",
+    detail: es ? "Iniciá la captura en DevTools. Filtrá por método, URL u operación GraphQL y copiá las cabeceras o el JSON."
+      : "Start recording in DevTools. Filter by method, URL or GraphQL operation and copy headers or JSON.",
+  },
+  {
+    icon: Braces,
+    name: es ? "Editá la respuesta" : "Edit the response",
+    detail: es ? "Creá una regla a partir de una solicitud. Probá una lista vacía, cambiá una cabecera o simulá un error 503."
+      : "Build a rule from a captured request. Try an empty list, change a header or simulate a 503 error.",
+  },
+  {
+    icon: ToggleRight,
+    name: es ? "Repetí la prueba" : "Run it again",
+    detail: es ? "Guardá la regla y repetí la solicitud. Activá o desactivá la regla desde la barra de Chrome para comparar resultados."
+      : "Save the rule and repeat the request. Toggle the rule from the Chrome toolbar to compare outcomes.",
+  },
+];
+const questions = shelf ? [
+  [es ? "¿Dónde se guardan mis conversaciones?" : "Where are my conversations stored?",
+   es ? "Los mensajes quedan en cada servicio. ChatShelf guarda enlaces, títulos, carpetas y favoritos en el perfil de tu navegador. Podés exportar la biblioteca en JSON para llevarla a otro navegador."
+      : "Messages stay with each service. ChatShelf stores links, titles, folders and favorites in your browser profile. Export a JSON backup to move your library to another browser."],
+  [es ? "¿Puedo pedirle ayuda a la IA?" : "Can an assistant sort my chats?",
+   es ? "Sí. Elegí los títulos y el asistente. ChatShelf prepara un borrador con esos títulos y tus carpetas en el sitio elegido. El sitio puede ver el borrador antes del envío. Vos decidís si enviarlo y qué sugerencias aplicar."
+      : "Yes. Pick the titles and the assistant. ChatShelf drafts a prompt with those titles and your folders on the chosen site. The site can see the draft before you send it. You choose whether to send it and which suggestions to apply."],
+  [es ? "¿Cómo detecta los chats nuevos?" : "How does it find new chats?",
+   es ? "Después de guardar el primer chat, ChatShelf puede revisar las pestañas abiertas y los enlaces cargados en sus barras laterales. Elegí si querés revisar los nuevos chats, importarlos automáticamente o desactivar las comprobaciones."
+      : "After your first save, ChatShelf can check open tabs and links loaded in their sidebars. Review new chats first, import them automatically or turn off checks."],
+  [es ? "¿Dónde puedo instalarlo?" : "Where can I install it?",
+   es ? "La publicación en Chrome Web Store y Firefox Add-ons está pendiente. Los enlaces de instalación van a aparecer acá cuando estén disponibles."
+      : "Publication on the Chrome Web Store and Firefox Add-ons is pending. Installation links will appear here once available."],
+] : [
+  [es ? "¿Dónde se guardan mis datos?" : "Where does my data go?",
+   es ? "El panel mantiene el tráfico capturado en memoria. Chrome guarda tus reglas y preferencias localmente. Revisá las reglas antes de exportarlas porque pueden incluir datos privados."
+      : "Captured traffic stays in panel memory. Chrome stores rules and preferences locally. Review rules before exporting them because they can include private data."],
+  [es ? "¿La solicitud llega al servidor?" : "Does the request reach the server?",
+   es ? "Sí. La regla cambia la respuesta que recibe el navegador. Un POST o una mutación de GraphQL puede modificar datos en el servidor incluso si simulás un error."
+      : "Yes. Rules change the response received by the browser. A POST or GraphQL mutation can still change server data even when you simulate an error."],
+  [es ? "¿Cómo pruebo una sola operación de GraphQL?" : "Can I target a single GraphQL operation?",
+   es ? "Agregá el nombre de la operación a la regla. Así podés cambiar la respuesta de una consulta sin afectar las demás operaciones que usan la misma URL."
+      : "Add the operation name to your rule to change one query’s response while leaving other operations on the same URL alone."],
+  [es ? "¿Necesito un modelo de IA?" : "Do I need an AI model?",
+   es ? "No. Podés editar las reglas a mano. El generador experimental permite elegir un modelo local o remoto, revisar la muestra que vas a compartir y previsualizar el resultado antes de guardarlo."
+      : "No. You can edit rules by hand. The experimental generator lets you choose a local or cloud model, review the sample you share and preview the result before saving."],
+];
+---
+<ProductLayout page="home" {product} {lang} {title} {description}>
+  <section class="hero">
+    <div class="wrap">
+      <div class="intro">
+        <div class="platforms">
+          {shelf ? <><Monitor size={18} /> Chrome <i></i> Firefox</> : <><CodeXml size={21} /> Chrome DevTools</>}
+        </div>
+        <h1>
+          {shelf ? (es ? "Tus chats," : "Your chats,") : (es ? "Tu API," : "Your API,")}
+          <em>{shelf ? (es ? "en un lugar." : "in one place.") : (es ? "tus reglas." : "your rules.")}</em>
+        </h1>
+        <p>{shelf
+          ? (es ? "Organizá tus conversaciones de ChatGPT, Claude y Gemini en carpetas y encontralas con una sola búsqueda."
+            : "Organize your ChatGPT, Claude and Gemini conversations in folders and find them with a single search.")
+          : (es ? "Probá cómo se comporta tu frontend con otras respuestas REST y GraphQL desde Chrome DevTools."
+            : "See how your frontend handles different REST and GraphQL responses right inside Chrome DevTools.")}</p>
+        <div class="actions">
+          {shelf ? (
+            <button class="button" id="explore" aria-haspopup="dialog"><Images size={19} />{es ? "Ver capturas" : "Explore screenshots"}</button>
+          ) : (
+            <a class="button" href="https://chromewebstore.google.com/detail/request-recon/ejcfbfnakgdgiiknapdkhdkfminchkja">Chrome Web Store <ArrowUpRight size={19} /></a>
+          )}
+          {shelf ? <a href="#features">{es ? "Cómo funciona" : "How it works"} <ArrowDown size={17} /></a>
+            : <a href={sourcecode}>GitHub <ArrowUpRight size={17} /></a>}
+        </div>
+        <small>{shelf
+          ? (es ? "Chrome y Firefox · Publicación pendiente" : "Chrome and Firefox · Store listings pending")
+          : (es ? "Las capturas muestran la versión en desarrollo." : "Screenshots show the development version.")}</small>
+      </div>
+      <div class:list={["showcase", { dark: !shelf }]}>
+        <ScreenshotGallery client:load showcase {gallery} labels={messages[lang].gallery} imageTransitionName={product + "-preview"} />
+      </div>
+    </div>
+  </section>
+  <section class="wrap features" id="features">
+    <h2>{es ? "Cómo funciona" : "How it works"}</h2>
+    <div class="steps">
+      {features.map(({ icon: Icon, name, detail }) => (
+        <div>
+          <Icon size={32} strokeWidth={1.65} aria-hidden="true" />
+          <h3>{name}</h3>
+          <p>{detail}</p>
+        </div>
+      ))}
+    </div>
+    <div class="assistant">
+      <Sparkles size={24} aria-hidden="true" />
+      <p>{shelf
+        ? (es ? "¿Muchos chats sin ordenar? Elegí un asistente, pedile que sugiera carpetas y revisá cada cambio antes de aplicarlo."
+          : "A backlog of unsorted chats? Ask your preferred assistant to suggest folders, then review each change before applying it.")
+        : (es ? "Para crear datos de prueba con IA, elegí un modelo local o en la nube y revisá la muestra antes de compartirla."
+          : "To generate test data with AI, choose a local or cloud model and review the sample before sharing it.")}</p>
+    </div>
+  </section>
+  <section class="wrap questions">
+    <h2>{es ? "Preguntas frecuentes" : "Common questions"}</h2>
+    <div>
+      {questions.map(([question, answer], index) => (
+        <details>
+          <summary>{question}</summary>
+          <p>{answer}</p>
+          {index === 0 && <a href={paths.policy}>{es ? "Leer la política de privacidad" : "Read the privacy policy"} <ArrowUpRight size={16} /></a>}
+        </details>
+      ))}
+    </div>
+  </section>
+</ProductLayout>
+
+<script>
+  document.querySelector("#explore")?.addEventListener("click", () => {
+    document.querySelector<HTMLButtonElement>("[data-gallery-open]")?.click();
+  });
+</script>
+
+<style>
+  .hero {
+    margin-top: -96px;
+    padding-top: 96px;
+    overflow: hidden;
+    background: radial-gradient(ellipse 56% 78% at 82% 60%, var(--glow), transparent),
+                linear-gradient(115deg, var(--paper), var(--wash));
+  }
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: 41fr 55fr;
+    gap: 4%;
+    padding-block: clamp(4rem, 6vw, 6.5rem) clamp(4rem, 7vw, 7rem);
+    align-items: center;
+  }
+  .intro { position: relative; z-index: 1; }
+  .platforms, .actions, .actions a, details a, .assistant { display: flex; align-items: center; gap: .5rem; }
+  .platforms { color: var(--blue); font-weight: 600; }
+  .platforms i { width: 4px; height: 4px; background: currentColor; border-radius: 50%; margin-inline: .25rem; }
+  h1 { font-size: clamp(3.25rem, 6.5vw, 5.85rem); font-weight: 720; letter-spacing: -.075em; line-height: 1; margin: 1.35rem 0 1.65rem; }
+  em { display: block; color: var(--blue); font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -.055em; }
+  p, small { color: var(--text); }
+  .intro p { font-size: clamp(1.08rem, 1.55vw, 1.3rem); line-height: 1.55; max-width: 22em; letter-spacing: -.014em; }
+  .actions { margin: 2.2rem 0 .8rem; gap: 1rem 1.6rem; flex-wrap: wrap; }
+  .actions a { font-weight: 600; color: inherit; }
+  .actions a:not(.button):hover, details a { text-decoration: underline; }
+  .actions .button { color: var(--button-text, white); background: var(--button); border: none; cursor: pointer; }
+  .actions .button:hover { background: color-mix(in srgb, var(--button) 88%, var(--ink)); }
+  .showcase { position: relative; min-width: 0; isolation: isolate; }
+  .showcase::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -65% -50%;
+    background: repeating-radial-gradient(ellipse closest-side, transparent 0 5%, #ffffff66 5.2%, transparent 5.6% 9%);
+    transform: rotate(-22deg) scaleY(.73);
+    mask-image: radial-gradient(ellipse closest-side, black 44%, transparent);
+  }
+  .showcase.dark::before {
+    inset: -48% -40%;
+    background: radial-gradient(#8cfff466 1px, transparent 1.5px) center / 20px 20px;
+  }
+  .showcase :global([data-gallery-open]) {
+    cursor: zoom-in;
+    border-radius: 15px;
+    padding: 7px;
+    background: linear-gradient(145deg, #fffffffc, #ffffff80);
+    box-shadow: 0 36px 65px -28px #39209566, 0 12px 22px -10px #39209538;
+  }
+  .showcase.dark :global([data-gallery-open]) {
+    background: linear-gradient(145deg, #80bbd7ab, #2d4a5e);
+    box-shadow: 0 32px 55px -22px #010816b0;
+  }
+  .showcase :global(.showcase-controls) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    font-size: .92rem;
+    font-weight: 550;
+    margin-top: 1.25rem;
+    gap: .8rem;
+  }
+  .showcase :global(.showcase-controls button) {
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--line);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .showcase :global(.showcase-controls button:hover) { color: var(--paper); background: var(--ink); }
+  .features { padding-block: clamp(3.5rem, 6vw, 5.5rem); }
+  h2 { font-size: clamp(2rem, 3.6vw, 3.15rem); font-weight: 700; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4vw; margin-top: 3rem; }
+  .features :global(svg) { color: var(--blue); flex: none; }
+  .steps h3 { margin: 1.2rem 0 .8rem; font-size: 1.38rem; font-weight: 650; letter-spacing: -.035em; }
+  .assistant { margin-top: 2.75rem; gap: 1.15rem; background: var(--wash); border-radius: 1rem; padding: 1.25rem 1.6rem; }
+  .questions { display: grid; grid-template-columns: 2fr 3fr; gap: 2rem; padding-block: 5rem; border-top: 1px solid var(--line); }
+  details { border-bottom: 1px solid var(--line); padding: 1.2rem 0; }
+  details:first-child { padding-top: .55rem; }
+  summary { display: flex; justify-content: space-between; cursor: pointer; font-weight: 600; font-size: 1.13rem; gap: .75rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--blue); font-size: 1.5rem; line-height: 1.2; }
+  details[open] summary::after { content: "−"; }
+  details p, details a { margin-top: .75rem; }
+  details a { width: fit-content; }
+  @media (max-width: 1050px) {
+    .actions { gap: 1rem; font-size: .95rem; }
+    .actions .button { padding: .8rem 1.1rem; }
+  }
+  @media (max-width: 850px) {
+    .hero .wrap, .steps, .questions { grid-template-columns: 1fr; gap: 2rem; }
+    .hero .wrap { padding-block: 2.25rem 3rem; }
+    .intro { text-align: center; }
+    .intro p { margin: auto; max-width: 28em; }
+    .platforms, .actions { justify-content: center; }
+    h1 { font-size: clamp(3.1rem, 12.5vw, 5rem); margin: 1rem 0; }
+    .actions { margin: 1.5rem 0 .7rem; }
+    .showcase { width: min(100%, 600px); margin: auto; }
+    .questions { padding-block: 3rem; }
+    .assistant { align-items: flex-start; }
+  }
+  @media (max-width: 680px) {
+    .hero { margin-top: -76px; padding-top: 76px; }
+    .showcase :global(.showcase-controls) { font-size: .85rem; }
+  }
+</style>

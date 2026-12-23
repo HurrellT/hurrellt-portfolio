@@ -13,12 +13,13 @@ interface Props {
   gallery: { width: number; height: number; images: Screenshot[]; initialImage?: string };
   labels: typeof messages.en.gallery;
   imageTransitionName: string;
+  showcase?: boolean;
 }
 
 const overlayArrowClass = "pointer-events-auto border-white/20 bg-black/80 text-white hover:bg-black hover:text-white dark:border-white/20 dark:bg-black/80 dark:hover:bg-black";
 const captionRowClass = "col-start-1 row-start-1 flex flex-wrap content-start items-baseline justify-between gap-x-4 gap-y-1";
 
-export function ScreenshotGallery({ gallery, labels, imageTransitionName }: Props) {
+export function ScreenshotGallery({ gallery, labels, imageTransitionName, showcase = false }: Props) {
   const headingId = useId();
   const hintId = useId();
   const viewerTitleId = useId();
@@ -108,6 +109,7 @@ export function ScreenshotGallery({ gallery, labels, imageTransitionName }: Prop
         <div className={isPortrait ? "relative mx-auto w-fit max-w-full" : "relative"}>
           <button
             ref={triggerRef}
+            data-gallery-open={showcase || undefined}
             type="button"
             aria-haspopup="dialog"
             aria-label={`${labels.open}: ${screenshot.alt}`}
@@ -129,16 +131,22 @@ export function ScreenshotGallery({ gallery, labels, imageTransitionName }: Prop
               <Maximize2 className="size-4" aria-hidden="true" />
             </span>
           </button>
-          {total > 1 && (
+          {!showcase && total > 1 && (
             <div className={`pointer-events-none absolute inset-x-2 top-1/2 flex -translate-y-1/2 justify-between ${isPortrait ? "sm:-inset-x-12" : "sm:inset-x-3"}`}>
               {arrow(-1, overlayArrowClass)}
               {arrow(1, overlayArrowClass)}
             </div>
           )}
         </div>
-        {caption("mt-3")}
+        {showcase ? (
+          <figcaption className="showcase-controls">
+            {arrow(-1)}
+            <span aria-live="polite">{screenshot.caption} <span className="sr-only">{position(index)}</span></span>
+            {arrow(1)}
+          </figcaption>
+        ) : caption("mt-3")}
       </figure>
-      {total > 1 && dots}
+      {!showcase && total > 1 && dots}
 
       <dialog
         ref={dialogRef}

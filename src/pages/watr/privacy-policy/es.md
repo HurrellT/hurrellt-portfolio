@@ -1,5 +1,6 @@
 ---
-layout: ../../../components/watr/PolicyLayout.astro
+layout: ../../../components/product/PolicyLayout.astro
+projectSlug: watr
 title: Watr — Política de privacidad
 lang: es
 description: Cómo trata Watr para Android y Wear OS los datos de hidratación, el acceso con Google, los lugares, la cámara, las suscripciones y la eliminación de cuentas.

@@ -1,0 +1,13 @@
+---
+import type { Locale } from "@/lib/i18n";
+import type { Product } from "./paths";
+import ProductLayout from "./ProductLayout.astro";
+
+interface Props {
+  frontmatter: { projectSlug: Product; lang: Locale; title: string; description: string };
+}
+const { projectSlug, lang, title, description } = Astro.props.frontmatter;
+---
+<ProductLayout product={projectSlug} page="policy" {lang} {title} {description}>
+  <article class="document"><slot /></article>
+</ProductLayout>

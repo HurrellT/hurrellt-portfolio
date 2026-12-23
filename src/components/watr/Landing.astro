@@ -1,13 +1,13 @@
 ---
 import { ArrowDown, ArrowUpRight, BellRing, Droplet, MapPin, Smartphone, Watch } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
-import { watrPaths } from "./paths";
-import WatrLayout from "./WatrLayout.astro";
+import { productPaths } from "../product/paths";
+import ProductLayout from "../product/ProductLayout.astro";
 
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const es = lang === "es";
-const paths = watrPaths(lang);
+const paths = productPaths("watr", lang);
 const title = es ? "Watr — Pausas para tomar agua en Android y Wear OS" : "Watr — Water breaks for Android and Wear OS";
 const description = es
   ? "Elegí cuándo recibir recordatorios, registrá cada vaso y seguí tu progreso desde el teléfono o el reloj."
@@ -36,7 +36,7 @@ const features = [
   },
 ];
 ---
-<WatrLayout page="home" {lang} {title} {description}>
+<ProductLayout product="watr" page="home" {lang} {title} {description}>
   <section class="hero">
     <div class="wrap">
       <div class="intro">
@@ -116,7 +116,7 @@ const features = [
       </details>
     </div>
   </section>
-</WatrLayout>
+</ProductLayout>
 
 <style>
   .hero {

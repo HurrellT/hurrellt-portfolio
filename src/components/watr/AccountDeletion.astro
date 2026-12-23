@@ -1,8 +1,8 @@
 ---
 import { Mail } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
-import { contact, subscriptions, watrPaths } from "./paths";
-import WatrLayout from "./WatrLayout.astro";
+import { contact, subscriptions, productPaths } from "../product/paths";
+import ProductLayout from "../product/ProductLayout.astro";
 
 interface Props { lang: Locale }
 const { lang } = Astro.props;
@@ -17,7 +17,7 @@ const body = es
   : "Please delete my Watr account and the associated data linked to this Google email address.";
 const request = "mailto:" + contact + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
 ---
-<WatrLayout page="deletion" {lang} {title} {description}>
+<ProductLayout product="watr" page="deletion" {lang} {title} {description}>
   <article class="document">
     <h1>{title}</h1>
     <p>{es
@@ -61,7 +61,7 @@ const request = "mailto:" + contact + "?subject=" + encodeURIComponent(subject) 
         <h2>Suscripciones y uso sin cuenta</h2>
         <p><strong>Eliminar la cuenta no cancela Watr Pro.</strong> Administrá o cancelá tu suscripción en <a href={subscriptions}>Google Play</a>.</p>
         <p>Si nunca iniciaste sesión en Watr con Google, no hay una cuenta de Watr que eliminar. Podés borrar los datos locales como se indica arriba. Cerrar sesión o desinstalar la app no elimina una cuenta existente.</p>
-        <p>Para más información, consultá la <a href={watrPaths(lang).policy}>política de privacidad de Watr</a>.</p>
+        <p>Para más información, consultá la <a href={productPaths("watr", lang).policy}>política de privacidad de Watr</a>.</p>
       </>
     ) : (
       <>
@@ -84,11 +84,11 @@ const request = "mailto:" + contact + "?subject=" + encodeURIComponent(subject) 
         <h2>Subscriptions and guest use</h2>
         <p><strong>Deleting your account does not cancel Watr Pro.</strong> Manage or cancel your subscription in <a href={subscriptions}>Google Play</a>.</p>
         <p>If you never signed in to Watr with Google, you have no Watr account to delete. You can clear local data as described above. Signing out or uninstalling the app does not delete an existing account.</p>
-        <p>For more details, read the <a href={watrPaths(lang).policy}>Watr privacy policy</a>.</p>
+        <p>For more details, read the <a href={productPaths("watr", lang).policy}>Watr privacy policy</a>.</p>
       </>
     )}
   </article>
-</WatrLayout>
+</ProductLayout>
 
 <style>
   section {

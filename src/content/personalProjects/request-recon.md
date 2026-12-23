@@ -1,49 +1,41 @@
 ---
 title: Request Recon
 img: request-recon/cover.webp
-description: Chrome DevTools extension to inspect network traffic and test REST and GraphQL APIs with custom response overrides.
-link: https://github.com/HurrellT/request-recon
+description: A Chrome DevTools extension for inspecting traffic and testing frontend behavior with custom REST and GraphQL responses.
+link: https://hurrellt.vercel.app/request-recon
 sourcecode: https://github.com/HurrellT/request-recon
-linkAvailable: false
+linkAvailable: true
 sourcecodeAvailable: true
 gallery:
-  width: 1920
-  height: 1048
-  initialImage: request-recon/4.png
+  width: 1280
+  height: 800
   images:
-    - src: request-recon/1.png
-      alt: Request Recon displaying captured requests, response headers, and a JSON response body in Chrome DevTools
-      caption: Inspect captured requests and response details.
-    - src: request-recon/2.png
-      alt: Creating a REST response override with a URL pattern, HTTP method, status code, and replacement JSON body
-      caption: Create a response override from a captured request.
-    - src: request-recon/3.png
-      alt: Saved rules sidebar with an enabled response override and matching request diagnostics
-      caption: Manage saved rules and inspect matching requests.
-    - src: request-recon/4.png
-      alt: An intercepted REST request returning the custom user data defined in the response rule
-      caption: See a REST response override applied in the browser.
-    - src: request-recon/5.png
-      alt: Configuring a GraphQL response rule that matches the GetUser operation
-      caption: Match a specific GraphQL operation.
-    - src: request-recon/6.png
-      alt: GraphQL playground showing a modified GetUser response alongside the active Request Recon rule
-      caption: Test GraphQL responses with custom data.
+    - src: request-recon/en/rules.webp
+      alt: DevTools showing captured requests, a JSON response and five saved rules
+      caption: Manage rules alongside live traffic.
+    - src: request-recon/en/response.webp
+      alt: Response headers and formatted JSON for a GET request
+      caption: Inspect and copy response data.
+    - src: request-recon/en/graphql.webp
+      alt: GetWorkspace query and variables in the request inspector
+      caption: Inspect a GraphQL operation.
+    - src: request-recon/en/editor.webp
+      alt: Rule editor matching POST requests by GraphQL operation name
+      caption: Match a single operation on a shared endpoint.
+    - src: request-recon/en/ai.webp
+      alt: Optional AI response generator with the local Ollama provider selected
+      caption: Choose a model for a mock response.
 ---
 
-Request Recon is a Chrome DevTools extension I built to make frontend development and API testing easier. Capture network requests, inspect responses, and create reusable rules to test how an application behaves with different data, HTTP status codes, headers, or simulated failures.
+I built [Request Recon](/request-recon) to test what happens when an API returns an empty list, different data or a service error. A saved rule changes the response the browser receives when the request runs again. The original request still reaches the server.
 
-### Features
+### The latest DevTools panel
 
-- Inspect request and response headers, HTTP status codes, and supported text bodies.
-- Override REST API responses and match GraphQL operations by name and request body.
-- Change response bodies, headers, and status codes, or simulate response errors.
-- Save, enable, disable, import, and export response rules.
-- Search requests and filter traffic to focus on what matters.
-- Switch between English and Spanish.
+- Filter traffic by URL, method or GraphQL operation and copy headers or formatted JSON.
+- Adjust the status, headers and body of a response, or simulate a failure.
+- Manage rules beside the inspector, import or export them and toggle them from the toolbar.
+- Optionally generate sample data with a local or cloud model. Review the sample before sharing it and the result before saving it.
 
-Built with React, Vite, and the Chrome extension APIs. Captured traffic stays in memory, while rules and preferences are saved locally. Response overrides happen after requests reach the server.
+Built with SolidJS 2, Vite and Chrome extension APIs. The screenshots show the latest development build. The [Chrome Web Store version](https://chromewebstore.google.com/detail/request-recon/ejcfbfnakgdgiiknapdkhdkfminchkja) may look different.
 
-### Privacy
-
-The [Request Recon privacy policy](/request-recon/privacy-policy) explains captured traffic, local rules, optional AI providers, permissions, and how to delete your data or contact me.
+[How Request Recon handles captured data](/request-recon/privacy-policy)

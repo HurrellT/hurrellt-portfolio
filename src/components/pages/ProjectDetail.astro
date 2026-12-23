@@ -17,6 +17,7 @@ const { project, locale } = Astro.props;
 const slug = entrySlug(project.id);
 const { data } = project;
 const { title, img, linkAvailable, link, sourcecodeAvailable, sourcecode } = data;
+const website = link.startsWith("https://hurrellt.vercel.app/") ? new URL(link).pathname : link;
 const imageTransitionName = `${slug}-image`;
 const text = messages[locale];
 const gallery = project.collection === "personalProjects" ? project.data.gallery : undefined;
@@ -53,7 +54,7 @@ const { Content } = await render(project);
       <div>
         {linkAvailable && <a
         target="_blank"
-        href={link}
+        href={website}
         rel="noopener noreferrer"
         >
           <Button variant="outline">

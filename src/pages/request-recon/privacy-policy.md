@@ -1,7 +1,6 @@
 ---
-layout: ../../layouts/PrivacyPolicyLayout.astro
+layout: ../../components/product/PolicyLayout.astro
 title: Request Recon — Privacy Policy
-projectName: Request Recon
 projectSlug: request-recon
 lang: en
 description: How Request Recon handles captured network traffic, local rules, optional AI generation, permissions, and requests to delete data.

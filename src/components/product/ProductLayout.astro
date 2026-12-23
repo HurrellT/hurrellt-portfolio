@@ -1,19 +1,22 @@
 ---
 import { Globe2 } from "lucide-react";
 import { localePath, otherLocale, type Locale } from "@/lib/i18n";
-import { contact, watrPaths } from "./paths";
-import "./watr.css";
+import { contact, products, productPaths, type Product } from "./paths";
+import "./product.css";
 
 interface Props {
+  product: Product;
   lang: Locale;
-  page: keyof ReturnType<typeof watrPaths>;
+  page: keyof ReturnType<typeof productPaths>;
   title: string;
   description: string;
 }
 
-const { lang, page, title, description } = Astro.props;
+const { product, lang, page, title, description } = Astro.props;
 const es = lang === "es";
-const paths = watrPaths(lang);
+const paths = productPaths(product, lang);
+const { name, icon, cover } = products[product];
+const images = "/images/" + product + "/";
 const alternate = otherLocale(lang);
 const origin = Astro.site ?? new URL("https://hurrellt.vercel.app");
 const policy = es ? "Política de privacidad" : "Privacy policy";
@@ -25,25 +28,25 @@ const policy = es ? "Política de privacidad" : "Privacy policy";
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <title>{title}</title>
-    <link rel="icon" href="/images/watr/watr-icon.svg" type="image/svg+xml" />
+    <link rel="icon" href={images + icon} />
     <link rel="canonical" href={new URL(paths[page], origin)} />
     {(["en", "es"] as const).map(locale => (
-      <link rel="alternate" hreflang={locale} href={new URL(watrPaths(locale)[page], origin)} />
+      <link rel="alternate" hreflang={locale} href={new URL(productPaths(product, locale)[page], origin)} />
     ))}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL("/images/watr/cover-google.jpg", origin).href} />
+    <meta property="og:image" content={new URL(images + cover, origin).href} />
   </head>
-  <body class:list={["watr", { landing: page === "home" }]}>
+  <body class:list={["product", product, { landing: page === "home" }]}>
     <a class="skip" href="#main">{es ? "Ir al contenido" : "Skip to content"}</a>
     <header class="wrap">
-      <a class="brand" href={paths.home} aria-label={es ? "Watr, inicio" : "Watr home"}>
-        <img src="/images/watr/watr-icon.svg" alt="" width="48" height="48" />watr
+      <a class="brand" href={paths.home} aria-label={es ? name + ", inicio" : name + " home"}>
+        <img src={images + icon} alt="" width="48" height="48" />{product === "watr" ? "watr" : name}
       </a>
       <nav aria-label={es ? "Principal" : "Main"}>
         <a class="features-link" href={paths.home + "#features"}>{es ? "Cómo funciona" : "How it works"}</a>
         <a href={paths.policy} aria-current={page === "policy" ? "page" : undefined}>{es ? "Privacidad" : "Privacy"}</a>
-        <a class="language" lang={alternate} hreflang={alternate} href={watrPaths(alternate)[page]}>
+        <a class="language" lang={alternate} hreflang={alternate} href={productPaths(product, alternate)[page]}>
           <Globe2 size={16} aria-hidden="true" />{es ? "English" : "Español"}
         </a>
       </nav>
@@ -51,10 +54,10 @@ const policy = es ? "Política de privacidad" : "Privacy policy";
     <main id="main"><slot /></main>
     <footer>
       <div class="wrap">
-        <a class="credit" href={localePath(lang, "/project/watr")}>Watr <span>·</span> Tomás Hurrell</a>
+        <a class="credit" href={localePath(lang, "/project/" + product)}>{name} <span>·</span> Tomás Hurrell</a>
         <nav aria-label={es ? "Pie de página" : "Footer"}>
           <a href={paths.policy}>{policy}</a>
-          <a href={paths.deletion}>{es ? "Eliminar cuenta" : "Delete account"}</a>
+          {product === "watr" && <a href={paths.deletion}>{es ? "Eliminar cuenta" : "Delete account"}</a>}
           <a href={"mailto:" + contact}>{es ? "Contacto" : "Contact"}</a>
         </nav>
       </div>
